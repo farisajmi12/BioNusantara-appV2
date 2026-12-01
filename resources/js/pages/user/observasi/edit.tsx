@@ -109,28 +109,73 @@ export default function EditObservasi({ observation }: any) {
 
     // Proses ambil lokasi & waktu dari EXIF
     try {
-      const exif = await exifr.parse(file); 
-      let newLat = "", newLng = "", newDate = "";
+      const exif = await exifr.parse(file);
+      let newLat = "";
+      let newLng = "";
+      let newDate = "";
 
-      if (exif && exif.latitude && exif.longitude) {
+      if (exif && exif.latitude != null && exif.longitude != null) {
         const newPos = L.latLng(exif.latitude, exif.longitude);
         setMapPosition(newPos);
         newLat = exif.latitude.toFixed(6);
         newLng = exif.longitude.toFixed(6);
+      } else {
+        // Hapus marker lama agar konsisten dengan koordinat yang dikosongkan
+        setMapPosition(null);
       }
+
       if (exif && exif.DateTimeOriginal) {
         const d = new Date(exif.DateTimeOriginal);
         const tzOffset = d.getTimezoneOffset() * 60000;
-        newDate = (new Date(d.getTime() - tzOffset)).toISOString().slice(0, 16);
+        newDate = new Date(d.getTime() - tzOffset).toISOString().slice(0, 16);
       }
 
-      setData((prev) => ({ ...prev, latitude: newLat, longitude: newLng, observation_date: newDate }));
-      
-      if (newLat || newDate) {
-        toast({ title: "Data EXIF Diperbarui!", description: "Lokasi & Waktu telah disesuaikan dengan foto yang baru." });
+      setData((prev) => ({
+        ...prev,
+        latitude: newLat,
+        longitude: newLng,
+        observation_date: newDate,
+      }));
+
+      const hasGPS = Boolean(newLat && newLng);
+      const hasDate = Boolean(newDate);
+
+      if (hasGPS && hasDate) {
+        toast({
+          title: "Data EXIF Diperbarui!",
+          description: "Lokasi GPS & waktu pengambilan foto berhasil dibaca.",
+        });
+      } else if (hasGPS && !hasDate) {
+        toast({
+          title: "Lokasi GPS Ditemukan!",
+          description: "Koordinat otomatis terisi, namun waktu foto tidak ditemukan. Silakan isi waktu secara manual.",
+        });
+      } else if (!hasGPS && hasDate) {
+        toast({
+          title: "Data GPS Tidak Ditemukan",
+          description: "Waktu foto berhasil dibaca, tetapi foto ini tidak memiliki data lokasi (GPS). Silakan pilih titik lokasi di peta.",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Data EXIF Tidak Ditemukan",
+          description: "Foto baru tidak memiliki metadata lokasi (GPS) maupun waktu. Silakan isi secara manual.",
+          variant: "destructive",
+        });
       }
     } catch (error) {
-      toast({ title: "Peringatan", description: "Foto baru tidak memiliki data lokasi (EXIF).", variant: "destructive" });
+      setMapPosition(null);
+      setData((prev) => ({
+        ...prev,
+        latitude: "",
+        longitude: "",
+        observation_date: "",
+      }));
+      toast({
+        title: "Gagal Membaca EXIF",
+        description: "Metadata foto tidak dapat dibaca. Silakan tentukan lokasi di peta dan isi waktu secara manual.",
+        variant: "destructive",
+      });
     }
   }, [setData, toast]);
 

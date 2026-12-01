@@ -10,6 +10,7 @@ import {
     TrendingUp,
 } from 'lucide-react';
 
+import MonthlyBarChart from '@/components/monthly-bar-chart';
 import DashboardLayout from '@/layouts/dashboard-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -100,29 +101,7 @@ export default function Dashboard({
                             <TrendingUp className="h-5 w-5 text-indigo-600" />
                             <h3 className="font-bold">Tren Upload 6 Bulan</h3>
                         </div>
-                        <div className="flex h-48 items-end justify-between gap-2">
-                            {monthly_uploads.map((item) => (
-                                <div
-                                    key={item.month}
-                                    className="group flex flex-1 flex-col items-center gap-2"
-                                >
-                                    <div className="relative flex h-full w-full items-end">
-                                        <div
-                                            className="w-full rounded-t-lg bg-indigo-100 transition-colors duration-300 group-hover:bg-indigo-500 dark:bg-indigo-900/30"
-                                            style={{
-                                                height: `${Math.max((item.total / totalUploads) * 100, 8)}%`,
-                                            }}
-                                        />
-                                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-black px-2 py-1 text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
-                                            {item.total}
-                                        </div>
-                                    </div>
-                                    <span className="text-[10px] font-bold tracking-wide text-neutral-400 uppercase">
-                                        {item.month}
-                                    </span>
-                                </div>
-                            ))}
-                        </div>
+                        <MonthlyBarChart data={monthly_uploads} unit="upload" />
                     </div>
 
                     <div className="rounded-3xl border border-sidebar-border bg-white p-8 shadow-sm dark:bg-neutral-900">

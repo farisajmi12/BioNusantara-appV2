@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor User as Citizen Scientist (React UI)
+    participant Route as routes/web.php
+    participant Ctrl as ObservationController
+    participant AI as AI Engine (:5000/predict)
+    participant Svc as ObservationService
+    participant Storage as Local Public Disk
+    participant DB as Database (SQLite/MySQL)
+
+    User->>Route: POST /user/observasi (Multipart Form Data)
+    Route->>Ctrl: store(Request, ObservationService)
+    Ctrl->>Ctrl: Validasi Input (category, lat, lng, photo max:10MB, status)
+    alt Status === 'pending'
+        Ctrl->>AI: POST /predict (Attach Image Buffer, Category)
+        alt AI Berhasil Merespons
+            AI-->>Ctrl: 200 OK (prediction: 'Bubalus_depressicornis', category)
+            Ctrl->>Ctrl: Format Nama Spesies & Update Kategori
+        else AI Gagal / Timeout
+            Ctrl->>Ctrl: Fail-Soft: species_name_ai = 'Gagal mendeteksi (Server AI Mati)'
+        end
+    else Status === 'draft'
+        Ctrl->>Ctrl: Lewati AI (species_name_ai = null)
+    end
+    Ctrl->>Svc: store(data, userId)
+    Svc->>DB: DB::transaction -> Observation::create(...)
+    Svc->>Storage: uploadPhoto() -> store('observations', 'public')
+    Svc->>DB: ObservationPhoto::create(file_path, is_primary)
+    Ctrl->>User: 302 Redirect ke /user/observasi/riwayat + Flash Success Message
+

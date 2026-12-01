@@ -2,34 +2,18 @@ import { Head } from '@inertiajs/react';
 import {
     Activity,
     BarChart,
-    Calendar,
     CheckSquare,
     Clock,
-    PieChart,
+    Layers,
     TrendingUp,
     XSquare,
 } from 'lucide-react';
-import { useState } from 'react';
 import type { ReactNode } from 'react';
+import MonthlyBarChart from '@/components/monthly-bar-chart';
 import DashboardLayout from '@/layouts/dashboard-layout';
 import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Expert Dashboard', href: '/dashboard' }];
-
-// Berapa baris distribusi yang tampil sebelum "Tampilkan semua"
-const MAX_VISIBLE_CATEGORIES = 5;
-// Tinggi maksimal batang grafik bulanan (px)
-const CHART_MAX_BAR_PX = 140;
-
-interface DistributionItem {
-    category: string | null;
-    total: number;
-}
-
-interface TrendPoint {
-    label: string;
-    total: number;
-}
 
 interface ExpertDashboardProps {
     // Data dari Dashboard original
@@ -45,50 +29,10 @@ interface ExpertDashboardProps {
         rejected: number;
         today: number;
     };
-    distribution: DistributionItem[];
-    monthlyTrend: unknown;
-}
-
-/**
- * Menerima beberapa bentuk data bulanan dari controller:
- *   [{ month: '2026-05', total: 3 }, ...]   (key lain: label/bulan, count/value)
- *   { '2026-05': 3, '2026-06': 1 }
- *   [3, 1, 4]
- * Hasilnya selalu array { label, total }. Kalau bentuknya tidak dikenali,
- * hasilnya kosong dan kartu menampilkan pesan "belum ada data".
- */
-function normalizeTrend(raw: unknown): TrendPoint[] {
-    const toNumber = (value: unknown) => Number(value) || 0;
-
-    if (Array.isArray(raw)) {
-        return raw.map((item, index) => {
-            if (typeof item === 'number') {
-                return { label: `Bulan ${index + 1}`, total: item };
-            }
-            const row = (item ?? {}) as Record<string, unknown>;
-            return {
-                label: String(row.month ?? row.label ?? row.bulan ?? `Bulan ${index + 1}`),
-                total: toNumber(row.total ?? row.count ?? row.value),
-            };
-        });
-    }
-
-    if (raw && typeof raw === 'object') {
-        return Object.entries(raw as Record<string, unknown>).map(([label, value]) => ({
-            label,
-            total: toNumber(value),
-        }));
-    }
-
-    return [];
-}
-
-function formatMonthLabel(label: string): string {
-    const match = /^(\d{4})-(\d{2})/.exec(label);
-    if (!match) return label;
-    return new Date(Number(match[1]), Number(match[2]) - 1, 1).toLocaleDateString('id-ID', {
-        month: 'short',
-    });
+    // Observasi terverifikasi per kategori spesies
+    distribution: Array<{ category: string | null; total: number }>;
+    // Jumlah verifikasi per bulan (6 bulan terakhir)
+    monthlyTrend: Array<{ month: string; total: number }>;
 }
 
 export default function ExpertDashboard({
@@ -97,18 +41,12 @@ export default function ExpertDashboard({
     distribution,
     monthlyTrend,
 }: ExpertDashboardProps) {
-    const [showAll, setShowAll] = useState(false);
-
-    // Hanya kategori yang punya verifikasi, diurutkan dari yang terbanyak
-    const rows = (distribution ?? [])
-        .filter((item) => item.total > 0)
-        .sort((a, b) => b.total - a.total);
-    const visibleRows = showAll ? rows : rows.slice(0, MAX_VISIBLE_CATEGORIES);
-    const hiddenCount = rows.length - MAX_VISIBLE_CATEGORIES;
-
-    // 6 bulan terakhir dari data asli
-    const trend = normalizeTrend(monthlyTrend).slice(-6);
-    const trendMax = Math.max(0, ...trend.map((point) => point.total));
+    const rows = distribution ?? [];
+    // Persentase dihitung terhadap jumlah seluruh baris, jadi totalnya 100%
+    const distributionTotal = rows.reduce(
+        (sum, item) => sum + Number(item.total),
+        0,
+    );
 
     return (
         <DashboardLayout breadcrumbs={breadcrumbs}>
@@ -181,93 +119,54 @@ export default function ExpertDashboard({
                     />
                 </div>
 
-                {/* SECTION 3: Visualisasi (items-start: tinggi tiap kartu mengikuti isinya) */}
-                <div className="grid items-start gap-6 md:grid-cols-2">
-                    {/* Distribusi Taksonomi */}
-                    <div className="rounded-3xl border border-sidebar-border bg-white p-6 dark:bg-neutral-900 shadow-sm">
-                        <div className="flex items-center gap-2 mb-5">
-                            <PieChart className="w-5 h-5 text-green-600" />
-                            <h3 className="font-bold">Distribusi Taksonomi</h3>
+                {/* SECTION 3: Tren & Distribusi (tata letak sama seperti dashboard user) */}
+                <div className="grid gap-6 md:grid-cols-2">
+                    <div className="rounded-3xl border border-sidebar-border bg-white p-8 shadow-sm dark:bg-neutral-900">
+                        <div className="mb-6 flex items-center gap-2">
+                            <TrendingUp className="h-5 w-5 text-indigo-600" />
+                            <h3 className="font-bold">Tren Verifikasi 6 Bulan</h3>
                         </div>
+                        <MonthlyBarChart data={monthlyTrend} unit="verifikasi" />
+                    </div>
 
-                        {rows.length > 0 ? (
-                            <>
-                                <div className="space-y-4">
-                                    {visibleRows.map((item, i) => (
-                                        <div key={`${item.category ?? 'none'}-${i}`} className="space-y-2">
-                                            <div className="flex justify-between text-sm">
-                                                <span className="font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-tighter">
+                    <div className="rounded-3xl border border-sidebar-border bg-white p-8 shadow-sm dark:bg-neutral-900">
+                        <div className="mb-6 flex items-center gap-2">
+                            <Layers className="h-5 w-5 text-emerald-600" />
+                            <h3 className="font-bold">Distribusi Kategori</h3>
+                        </div>
+                        <div className="space-y-5">
+                            {rows.length > 0 ? (
+                                rows.map((item) => {
+                                    const percentage =
+                                        distributionTotal > 0
+                                            ? Math.round((Number(item.total) / distributionTotal) * 100)
+                                            : 0;
+
+                                    return (
+                                        <div key={item.category ?? 'tanpa-kategori'} className="space-y-2">
+                                            <div className="flex items-center justify-between text-sm">
+                                                <span className="font-medium text-neutral-600 uppercase dark:text-neutral-300">
                                                     {item.category || 'Tanpa kategori'}
                                                 </span>
-                                                <span className="font-bold">{item.total} Verifikasi</span>
+                                                <span className="font-bold">
+                                                    {item.total} ({percentage}%)
+                                                </span>
                                             </div>
-                                            <div className="h-2 w-full rounded-full bg-neutral-100 dark:bg-neutral-800">
+                                            <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
                                                 <div
-                                                    className="h-full rounded-full bg-green-500 transition-all duration-1000"
-                                                    style={{
-                                                        width: `${Math.min(100, (item.total / (statistics?.total || 1)) * 100)}%`,
-                                                    }}
+                                                    className="h-full rounded-full bg-emerald-500"
+                                                    style={{ width: `${percentage}%` }}
                                                 />
                                             </div>
                                         </div>
-                                    ))}
-                                </div>
-
-                                {hiddenCount > 0 && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowAll((prev) => !prev)}
-                                        aria-expanded={showAll}
-                                        className="mt-5 text-sm font-semibold text-green-700 underline underline-offset-4 hover:text-green-800 dark:text-green-400"
-                                    >
-                                        {showAll
-                                            ? 'Tampilkan lebih sedikit'
-                                            : `Tampilkan semua (${rows.length})`}
-                                    </button>
-                                )}
-                            </>
-                        ) : (
-                            <p className="text-sm text-neutral-500 italic">Belum ada data distribusi.</p>
-                        )}
-                    </div>
-
-                    {/* Kontribusi Bulanan */}
-                    <div className="rounded-3xl border border-sidebar-border bg-white p-6 dark:bg-neutral-900 shadow-sm">
-                        <div className="flex items-center gap-2 mb-5">
-                            <Calendar className="w-5 h-5 text-blue-600" />
-                            <h3 className="font-bold">Kontribusi Bulanan</h3>
-                        </div>
-
-                        {trend.length > 0 ? (
-                            <div className="flex h-48 items-end justify-between gap-2">
-                                {trend.map((point, i) => {
-                                    const barPx =
-                                        trendMax > 0
-                                            ? Math.max(4, Math.round((point.total / trendMax) * CHART_MAX_BAR_PX))
-                                            : 4;
-                                    return (
-                                        <div
-                                            key={`${point.label}-${i}`}
-                                            className="group flex flex-1 flex-col items-center justify-end gap-1"
-                                            title={`${point.label}: ${point.total} verifikasi`}
-                                        >
-                                            <span className="text-[10px] font-bold text-neutral-500">
-                                                {point.total}
-                                            </span>
-                                            <div
-                                                className="w-full rounded-t-lg bg-blue-100 dark:bg-blue-900/30 group-hover:bg-blue-500 transition-colors"
-                                                style={{ height: `${barPx}px` }}
-                                            />
-                                            <span className="text-[10px] font-bold text-neutral-400 uppercase">
-                                                {formatMonthLabel(point.label)}
-                                            </span>
-                                        </div>
                                     );
-                                })}
-                            </div>
-                        ) : (
-                            <p className="text-sm text-neutral-500 italic">Belum ada data kontribusi bulanan.</p>
-                        )}
+                                })
+                            ) : (
+                                <p className="text-sm text-neutral-500 italic">
+                                    Belum ada observasi terverifikasi.
+                                </p>
+                            )}
+                        </div>
                     </div>
                 </div>
 

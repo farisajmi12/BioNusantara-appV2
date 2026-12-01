@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor Expert as Pakar (Expert UI)
+    participant Route as routes/web.php
+    participant Ctrl as Expert\VerificationController
+    participant Svc as Expert\VerificationService
+    participant DB as Database (SQLite/MySQL)
+    actor Public as Publik / Tamu (Jelajah UI)
+
+    Expert->>Route: POST /expert/verifikasi (observation_id, is_valid, species_id, notes)
+    Route->>Ctrl: store(Request, VerificationService)
+    Ctrl->>Ctrl: Validasi Payload
+    Ctrl->>Svc: processVerification(data, expertId)
+    Svc->>Svc: validateVerification (Pastikan status masih 'pending')
+    alt Disetujui (is_valid = true)
+        Svc->>DB: DB::transaction -> observation.status = 'verified'
+        Svc->>DB: observation.species_id = data.species_id
+        Svc->>DB: Verification::create(is_valid: true, notes)
+        Ctrl->>Expert: 302 Redirect ke /expert/riwayat
+    else Ditolak (is_valid = false)
+        Svc->>DB: DB::transaction -> observation.status = 'rejected'
+        Svc->>DB: Verification::create(is_valid: false, notes)
+        Ctrl->>Expert: 302 Redirect Back (Tetap di antrean)
+    end
+
+    Note over Public,DB: Publik Mengakses Galeri
+    Public->>Route: GET /jelajah
+    Route->>DB: ExploreController::index -> Observation::where('status', 'verified')->get()
+    DB-->>Public: Render Jelajah.tsx (Tampil di Peta Spasial & Galeri Kartu)
+

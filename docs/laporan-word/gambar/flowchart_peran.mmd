@@ -1,0 +1,14 @@
+flowchart TD
+    Guest["Tamu Publik (Guest)"] -->|Registrasi / Login / Ajukan Pakar| Auth["Modul Autentikasi & Aplikasi"]
+    Auth --> UserRole["Citizen Scientist (Role 3)"]
+    Auth --> ExpertRole["Pakar Biodiversitas (Role 2)"]
+    Auth --> AdminRole["Administrator (Role 1)"]
+
+    UserRole -->|Unggah Foto & Koordinat| ObsDraftPending["Observasi (Draft / Pending)"]
+    ObsDraftPending -->|Inference HTTP| AIServer["Layanan AI Engine (:5000)"]
+    ObsDraftPending -->|Antrean Validasi| ExpertRole
+    ExpertRole -->|Setujui / Tolak / Koreksi Spesies| ObsVerified["Observasi (Verified)"]
+    ObsVerified -->|Tampil Terbuka| GaleriPublik["Peta & Galeri Publik (/jelajah)"]
+    AdminRole -->|Validasi Dokumen Kredensial| PromosiPakar["Promosi User jadi Pakar (Role 2)"]
+    AdminRole -->|Audit & Tata Kelola| UserRole
+
