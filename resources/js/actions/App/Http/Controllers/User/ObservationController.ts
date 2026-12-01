@@ -371,7 +371,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/User/ObservationController.php:130
  * @route '/user/observasi/{observation}'
  */
-export const show = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -386,7 +386,7 @@ show.definition = {
  * @see app/Http/Controllers/User/ObservationController.php:130
  * @route '/user/observasi/{observation}'
  */
-show.url = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+show.url = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { observation: args }
     }
@@ -419,7 +419,7 @@ show.url = (args: { observation: number | { id: number } } | [observation: numbe
  * @see app/Http/Controllers/User/ObservationController.php:130
  * @route '/user/observasi/{observation}'
  */
-show.get = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -428,7 +428,7 @@ show.get = (args: { observation: number | { id: number } } | [observation: numbe
  * @see app/Http/Controllers/User/ObservationController.php:130
  * @route '/user/observasi/{observation}'
  */
-show.head = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -438,7 +438,7 @@ show.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:130
  * @route '/user/observasi/{observation}'
  */
-    const showForm = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
@@ -448,7 +448,7 @@ show.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:130
  * @route '/user/observasi/{observation}'
  */
-        showForm.get = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
@@ -457,7 +457,7 @@ show.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:130
  * @route '/user/observasi/{observation}'
  */
-        showForm.head = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -473,7 +473,7 @@ show.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:151
  * @route '/user/observasi/{observation}/edit'
  */
-export const edit = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -488,7 +488,7 @@ edit.definition = {
  * @see app/Http/Controllers/User/ObservationController.php:151
  * @route '/user/observasi/{observation}/edit'
  */
-edit.url = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+edit.url = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { observation: args }
     }
@@ -521,7 +521,7 @@ edit.url = (args: { observation: number | { id: number } } | [observation: numbe
  * @see app/Http/Controllers/User/ObservationController.php:151
  * @route '/user/observasi/{observation}/edit'
  */
-edit.get = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -530,7 +530,7 @@ edit.get = (args: { observation: number | { id: number } } | [observation: numbe
  * @see app/Http/Controllers/User/ObservationController.php:151
  * @route '/user/observasi/{observation}/edit'
  */
-edit.head = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
@@ -540,7 +540,7 @@ edit.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:151
  * @route '/user/observasi/{observation}/edit'
  */
-    const editForm = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const editForm = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: edit.url(args, options),
         method: 'get',
     })
@@ -550,7 +550,7 @@ edit.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:151
  * @route '/user/observasi/{observation}/edit'
  */
-        editForm.get = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.get = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, options),
             method: 'get',
         })
@@ -559,7 +559,7 @@ edit.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:151
  * @route '/user/observasi/{observation}/edit'
  */
-        editForm.head = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.head = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -575,7 +575,7 @@ edit.head = (args: { observation: number | { id: number } } | [observation: numb
  * @see app/Http/Controllers/User/ObservationController.php:162
  * @route '/user/observasi/{observation}'
  */
-export const update = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -590,7 +590,7 @@ update.definition = {
  * @see app/Http/Controllers/User/ObservationController.php:162
  * @route '/user/observasi/{observation}'
  */
-update.url = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+update.url = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { observation: args }
     }
@@ -623,7 +623,7 @@ update.url = (args: { observation: number | { id: number } } | [observation: num
  * @see app/Http/Controllers/User/ObservationController.php:162
  * @route '/user/observasi/{observation}'
  */
-update.put = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -633,7 +633,7 @@ update.put = (args: { observation: number | { id: number } } | [observation: num
  * @see app/Http/Controllers/User/ObservationController.php:162
  * @route '/user/observasi/{observation}'
  */
-    const updateForm = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateForm = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: update.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -648,7 +648,7 @@ update.put = (args: { observation: number | { id: number } } | [observation: num
  * @see app/Http/Controllers/User/ObservationController.php:162
  * @route '/user/observasi/{observation}'
  */
-        updateForm.put = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.put = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -664,7 +664,7 @@ update.put = (args: { observation: number | { id: number } } | [observation: num
  * @see app/Http/Controllers/User/ObservationController.php:138
  * @route '/user/observasi/{observation}'
  */
-export const destroy = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -679,7 +679,7 @@ destroy.definition = {
  * @see app/Http/Controllers/User/ObservationController.php:138
  * @route '/user/observasi/{observation}'
  */
-destroy.url = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { observation: args }
     }
@@ -712,7 +712,7 @@ destroy.url = (args: { observation: number | { id: number } } | [observation: nu
  * @see app/Http/Controllers/User/ObservationController.php:138
  * @route '/user/observasi/{observation}'
  */
-destroy.delete = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -722,7 +722,7 @@ destroy.delete = (args: { observation: number | { id: number } } | [observation:
  * @see app/Http/Controllers/User/ObservationController.php:138
  * @route '/user/observasi/{observation}'
  */
-    const destroyForm = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -737,7 +737,7 @@ destroy.delete = (args: { observation: number | { id: number } } | [observation:
  * @see app/Http/Controllers/User/ObservationController.php:138
  * @route '/user/observasi/{observation}'
  */
-        destroyForm.delete = (args: { observation: number | { id: number } } | [observation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { observation: string | number | { id: string | number } } | [observation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',

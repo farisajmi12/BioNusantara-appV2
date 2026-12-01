@@ -1,7 +1,7 @@
 import { router } from '@inertiajs/react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { ArrowLeft, Filter, Grid3X3, Map, Search } from 'lucide-react';
+import { ArrowLeft, Filter, Grid3X3, ImageOff, Map, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
 
@@ -25,7 +25,25 @@ L.Icon.Default.mergeOptions({
 });
 
 const VALID_TABS: ExploreTab[] = ['peta', 'galeri'];
-const CATEGORIES = ['Semua', 'Hoya', 'Kayu', 'Plankton'];
+
+// value = nilai kategori di database (huruf kecil), label = teks tombol
+const CATEGORIES = [
+    { label: 'Semua', value: 'semua' },
+    { label: 'Reptil', value: 'reptil' },
+    { label: 'Mamalia', value: 'mamalia' },
+    { label: 'Burung', value: 'burung' },
+    { label: 'Amfibi', value: 'amfibi' },
+];
+
+const CATEGORY_LABELS: Record<string, string> = {
+    reptil: 'Reptil',
+    mamalia: 'Mamalia',
+    burung: 'Burung',
+    amfibi: 'Amfibi',
+};
+
+const normalizeCategory = (category: unknown): string =>
+    String(category ?? '').trim().toLowerCase();
 
 const getTabFromLocation = (): ExploreTab => {
     if (typeof window === 'undefined') return 'peta';
@@ -35,20 +53,24 @@ const getTabFromLocation = (): ExploreTab => {
 };
 
 // ==========================================
-// FUNGSI UNTUK MERAKIT URL GAMBAR OTOMATIS
+// FUNGSI UNTUK MERAKIT URL GAMBAR SPESIES
 // ==========================================
-const getSpeciesImageUrl = (category: string, scientificName: string, dbPhotoUrl: string) => {
+const getSpeciesImageUrl = (
+    category: string,
+    scientificName: string,
+    dbPhotoUrl?: string | null,
+) => {
     if (dbPhotoUrl && dbPhotoUrl !== '/placeholder.svg' && dbPhotoUrl !== '') {
         return dbPhotoUrl;
     }
-    
-    const folder = category.toLowerCase();
-    
-    const fileName = scientificName
+
+    const folder = normalizeCategory(category);
+
+    const fileName = String(scientificName ?? '')
         .toLowerCase()
         .replace(/\s+/g, '_')
         .replace(/[^a-z0-9_]/g, '');
-    
+
     return `/images/${folder}/${fileName}.jpg`;
 };
 
@@ -57,13 +79,51 @@ const getObservationImageUrl = (observation: any) => {
     if (observation?.photos && observation.photos.length > 0 && observation.photos[0].file_path) {
         return `/storage/${observation.photos[0].file_path}`;
     }
-    return '/images/placeholder.jpg';
+    return '';
 };
 
-const Jelajah = ({ species = [], observations = [] }: { species: any[], observations: any[] }) => {
+// Gambar dengan fallback aman: kalau gagal dimuat, tampil kotak abu-abu + ikon
+const SafeImage = ({
+    src,
+    alt,
+    className = '',
+}: {
+    src?: string | null;
+    alt: string;
+    className?: string;
+}) => {
+    const [failed, setFailed] = useState(false);
+
+    useEffect(() => {
+        setFailed(false);
+    }, [src]);
+
+    if (!src || failed) {
+        return (
+            <div
+                className={`flex items-center justify-center bg-muted text-muted-foreground ${className}`}
+                aria-label={alt}
+            >
+                <ImageOff className="h-8 w-8" />
+            </div>
+        );
+    }
+
+    return (
+        <img
+            src={src}
+            alt={alt}
+            className={className}
+            loading="lazy"
+            onError={() => setFailed(true)}
+        />
+    );
+};
+
+const Jelajah = ({ species = [], observations = [] }: { species: any[]; observations: any[] }) => {
     const [activeTab, setActiveTab] = useState<ExploreTab>(() => getTabFromLocation());
     const [search, setSearch] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('Semua');
+    const [selectedCategory, setSelectedCategory] = useState('semua');
     const [selectedSpecies, setSelectedSpecies] = useState<string | null>(null);
 
     useEffect(() => {
@@ -80,11 +140,11 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
 
         return species.filter((s) => {
             const matchSearch =
-                s.commonName.toLowerCase().includes(keyword) ||
-                s.scientificName.toLowerCase().includes(keyword);
+                String(s.commonName ?? '').toLowerCase().includes(keyword) ||
+                String(s.scientificName ?? '').toLowerCase().includes(keyword);
 
             const matchCategory =
-                selectedCategory === 'Semua' || s.category === selectedCategory;
+                selectedCategory === 'semua' || normalizeCategory(s.category) === selectedCategory;
 
             return matchSearch && matchCategory;
         });
@@ -92,9 +152,7 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
 
     const speciesObservations = useMemo(() => {
         if (!selectedSpecies) return [];
-        return observations.filter(
-            (obs) => obs.speciesName === selectedSpecies,
-        );
+        return observations.filter((obs) => obs.speciesName === selectedSpecies);
     }, [selectedSpecies, observations]);
 
     const onTabChange = (value: string) => {
@@ -128,6 +186,7 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
                         </TabsTrigger>
                     </TabsList>
 
+                    {/* ================= TAB PETA ================= */}
                     <TabsContent value="peta">
                         <div
                             className="overflow-hidden rounded-lg border border-border/70 bg-card/70"
@@ -146,18 +205,17 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
                                 {observations.map((observation) => (
                                     <Marker
                                         key={observation.id}
-                                        position={[Number(observation.latitude), Number(observation.longitude)]}
+                                        position={[
+                                            Number(observation.latitude),
+                                            Number(observation.longitude),
+                                        ]}
                                     >
                                         <Popup>
                                             <div className="w-52">
-                                                {/* PERBAIKAN: Gunakan Helper getObservationImageUrl */}
-                                                <img
+                                                <SafeImage
                                                     src={getObservationImageUrl(observation)}
                                                     alt={observation.speciesName}
                                                     className="mb-2 h-32 w-full rounded object-cover"
-                                                    onError={(event) => {
-                                                        (event.target as HTMLImageElement).src = '/images/placeholder.jpg';
-                                                    }}
                                                 />
                                                 <p className="font-bold">{observation.speciesName}</p>
                                                 <p className="text-xs italic text-gray-500">
@@ -183,6 +241,7 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
                         </div>
                     </TabsContent>
 
+                    {/* ================= TAB GALERI ================= */}
                     <TabsContent value="galeri">
                         {selectedSpecies ? (
                             <div>
@@ -200,14 +259,10 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
                                                 key={observation.id}
                                                 className="overflow-hidden transition-all hover:shadow-md"
                                             >
-                                                {/* PERBAIKAN: Gunakan Helper getObservationImageUrl */}
-                                                <img
+                                                <SafeImage
                                                     src={getObservationImageUrl(observation)}
                                                     alt={observation.speciesName}
                                                     className="h-48 w-full object-cover transition-transform hover:scale-105"
-                                                    onError={(event) => {
-                                                        (event.target as HTMLImageElement).src = '/images/placeholder.jpg';
-                                                    }}
                                                 />
                                                 <CardContent className="p-4">
                                                     <p className="mb-1 text-xs text-muted-foreground">
@@ -257,15 +312,15 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
                                         <Filter className="mr-1 hidden h-4 w-4 text-muted-foreground sm:block" />
                                         {CATEGORIES.map((category) => (
                                             <button
-                                                key={category}
-                                                onClick={() => setSelectedCategory(category)}
+                                                key={category.value}
+                                                onClick={() => setSelectedCategory(category.value)}
                                                 className={`rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                                                    selectedCategory === category
+                                                    selectedCategory === category.value
                                                         ? 'border-primary bg-primary text-primary-foreground'
                                                         : 'border-border bg-background text-foreground hover:border-accent hover:bg-accent hover:text-accent-foreground'
                                                 }`}
                                             >
-                                                {category}
+                                                {category.label}
                                             </button>
                                         ))}
                                     </div>
@@ -273,54 +328,51 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
 
                                 {filteredSpecies.length > 0 ? (
                                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                                        {filteredSpecies.map((species) => (
-                                            <Card
-                                                key={species.id}
-                                                className="overflow-hidden transition-all hover:shadow-md"
-                                            >
-                                                <img
-                                                    src={getSpeciesImageUrl(species.category, species.scientificName, species.photoUrl)}
-                                                    alt={species.commonName}
-                                                    className="h-48 w-full object-cover transition-transform hover:scale-105"
-                                                    onError={(event) => {
-                                                        (event.target as HTMLImageElement).src = '/images/placeholder.jpg';
-                                                    }}
-                                                />
-                                                <CardContent className="p-4">
-                                                    <h3 className="text-lg font-bold">
-                                                        {species.commonName}
-                                                    </h3>
-                                                    <p className="mb-3 text-sm italic text-muted-foreground">
-                                                        {species.scientificName}
-                                                    </p>
-                                                    <div className="flex items-center justify-between">
-                                                        <Badge
-                                                            variant={
-                                                                species.category === 'Hoya'
-                                                                    ? 'default'
-                                                                    : species.category === 'Kayu'
-                                                                      ? 'secondary'
-                                                                      : 'outline'
+                                        {filteredSpecies.map((item) => {
+                                            const categoryKey = normalizeCategory(item.category);
+
+                                            return (
+                                                <Card
+                                                    key={item.id}
+                                                    className="overflow-hidden transition-all hover:shadow-md"
+                                                >
+                                                    <SafeImage
+                                                        src={getSpeciesImageUrl(
+                                                            item.category,
+                                                            item.scientificName,
+                                                            item.photoUrl ?? item.photo_url,
+                                                        )}
+                                                        alt={item.commonName}
+                                                        className="h-48 w-full object-cover transition-transform hover:scale-105"
+                                                    />
+                                                    <CardContent className="p-4">
+                                                        <h3 className="text-lg font-bold">
+                                                            {item.commonName}
+                                                        </h3>
+                                                        <p className="mb-3 text-sm italic text-muted-foreground">
+                                                            {item.scientificName}
+                                                        </p>
+                                                        <div className="flex items-center justify-between">
+                                                            <Badge variant="outline">
+                                                                {CATEGORY_LABELS[categoryKey] ?? item.category}
+                                                            </Badge>
+                                                            <span className="rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
+                                                                {item.observationCount ?? 0} obs
+                                                            </span>
+                                                        </div>
+                                                        <Button
+                                                            size="sm"
+                                                            className="mt-2 w-full gap-2"
+                                                            onClick={() =>
+                                                                setSelectedSpecies(item.commonName)
                                                             }
                                                         >
-                                                            {species.category}
-                                                        </Badge>
-                                                        <span className="rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
-                                                            {species.observationCount} obs
-                                                        </span>
-                                                    </div>
-                                                    <Button
-                                                        size="sm"
-                                                        className="mt-2 w-full gap-2"
-                                                        onClick={() =>
-                                                            setSelectedSpecies(species.commonName)
-                                                        }
-                                                    >
-                                                        Lihat Daftar Observasi
-                                                    </Button>
-                                                </CardContent>
-                                            </Card>
-                                        ))}
+                                                            Lihat Daftar Observasi
+                                                        </Button>
+                                                    </CardContent>
+                                                </Card>
+                                            );
+                                        })}
                                     </div>
                                 ) : (
                                     <div className="rounded-lg border bg-muted/20 py-12 text-center">
@@ -330,7 +382,7 @@ const Jelajah = ({ species = [], observations = [] }: { species: any[], observat
                                         <button
                                             onClick={() => {
                                                 setSearch('');
-                                                setSelectedCategory('Semua');
+                                                setSelectedCategory('semua');
                                             }}
                                             className="mt-4 font-medium text-primary hover:underline"
                                         >

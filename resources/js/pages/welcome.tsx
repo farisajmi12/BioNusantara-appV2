@@ -19,7 +19,6 @@ import {
     PawPrint,
     Search,
     ShieldCheck,
-    Sparkles,
     Users,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -365,16 +364,14 @@ function SectionHeading({
     return (
         <motion.div {...reveal} className="mx-auto mb-14 max-w-2xl text-center">
             <h2
-                className={`text-4xl font-black tracking-tight md:text-5xl ${
-                    light ? 'text-white' : 'text-neutral-900 dark:text-white'
-                }`}
+                className={`text-4xl font-black tracking-tight md:text-5xl ${light ? 'text-white' : 'text-neutral-900 dark:text-white'
+                    }`}
             >
                 {title}
             </h2>
             <p
-                className={`mt-4 text-lg ${
-                    light ? 'text-emerald-100/80' : 'text-neutral-500'
-                }`}
+                className={`mt-4 text-lg ${light ? 'text-emerald-100/80' : 'text-neutral-500'
+                    }`}
             >
                 {subtitle}
             </p>
@@ -488,17 +485,14 @@ const Welcome = ({ stats, species = [] }: WelcomeProps) => {
                             className="mx-auto max-w-4xl text-center"
                             {...fadeUp}
                         >
-                            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-md">
-                                <Sparkles className="h-4 w-4 text-emerald-300" />
-                                Platform citizen science biodiversitas Indonesia
-                            </div>
+                            <p className="mb-6 text-xs font-semibold tracking-[0.25em] text-white/75 uppercase">
+                                Citizen science biodiversitas Indonesia
+                            </p>
 
                             <h1 className="mb-6 text-5xl leading-[1.1] font-black text-white drop-shadow-lg md:text-7xl">
                                 Jelajahi & Lindungi
                                 <br />
-                                <span className="bg-linear-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">
-                                    Biodiversitas
-                                </span>{' '}
+                                <span className="text-emerald-300">Biodiversitas</span>{' '}
                                 Nusantara
                             </h1>
 
@@ -531,21 +525,6 @@ const Welcome = ({ stats, species = [] }: WelcomeProps) => {
                                     </Button>
                                 </Link>
                             </div>
-
-                            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/80">
-                                <span className="flex items-center gap-1.5">
-                                    <CheckCircle className="h-4 w-4 text-emerald-300" />
-                                    Gratis untuk semua warga
-                                </span>
-                                <span className="flex items-center gap-1.5">
-                                    <ShieldCheck className="h-4 w-4 text-emerald-300" />
-                                    Divalidasi oleh pakar
-                                </span>
-                                <span className="flex items-center gap-1.5">
-                                    <MapPin className="h-4 w-4 text-emerald-300" />
-                                    Terpetakan di seluruh Nusantara
-                                </span>
-                            </div>
                         </motion.div>
                     </div>
 
@@ -557,11 +536,10 @@ const Welcome = ({ stats, species = [] }: WelcomeProps) => {
                                 type="button"
                                 aria-label={`Tampilkan foto ${i + 1}`}
                                 onClick={() => setCurrent(i)}
-                                className={`h-2 rounded-full transition-all duration-500 ${
-                                    i === current
+                                className={`h-2 rounded-full transition-all duration-500 ${i === current
                                         ? 'w-8 bg-white'
                                         : 'w-2 bg-white/50 hover:bg-white/80'
-                                }`}
+                                    }`}
                             />
                         ))}
                     </div>
@@ -604,50 +582,50 @@ const Welcome = ({ stats, species = [] }: WelcomeProps) => {
                 {/* PITA SATWA ENDEMIK                                           */}
                 {/* ============================================================ */}
                 {marqueeBase.length > 0 && (
-                <section className="py-16">
-                    <p className="mb-6 px-4 text-center text-sm font-semibold text-neutral-500">
-                        Satwa endemik Nusantara yang dapat Anda temukan di
-                        BioNusantara
-                    </p>
+                    <section className="py-16">
+                        <p className="mb-6 px-4 text-center text-sm font-semibold text-neutral-500">
+                            Satwa endemik Nusantara yang dapat Anda temukan di
+                            BioNusantara
+                        </p>
 
-                    <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-                        <motion.div
-                            className="flex w-max gap-4"
-                            animate={
-                                reduceMotion ? undefined : { x: ['0%', '-50%'] }
-                            }
-                            transition={{
-                                duration: 70,
-                                repeat: Infinity,
-                                ease: 'linear',
-                            }}
-                        >
-                            {[...marqueeBase, ...marqueeBase].map(
-                                (sp, i) => (
-                                    <div
-                                        key={`${sp.id}-${i}`}
-                                        className="flex shrink-0 items-center gap-3 rounded-full border border-emerald-100 bg-emerald-50 py-1.5 pr-6 pl-1.5 dark:border-emerald-900/50 dark:bg-emerald-950/40"
-                                    >
-                                        <SpeciesPhoto
-                                            src={sp.photo}
-                                            alt={sp.name}
-                                            category={sp.category}
-                                            className="h-11 w-11 shrink-0 rounded-full"
-                                        />
-                                        <div className="text-left">
-                                            <p className="text-sm leading-tight font-bold whitespace-nowrap text-emerald-900 dark:text-emerald-200">
-                                                {sp.name}
-                                            </p>
-                                            <p className="text-[11px] leading-tight whitespace-nowrap text-emerald-700/80 italic dark:text-emerald-400/80">
-                                                {sp.scientific}
-                                            </p>
+                        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                            <motion.div
+                                className="flex w-max gap-4"
+                                animate={
+                                    reduceMotion ? undefined : { x: ['0%', '-50%'] }
+                                }
+                                transition={{
+                                    duration: 70,
+                                    repeat: Infinity,
+                                    ease: 'linear',
+                                }}
+                            >
+                                {[...marqueeBase, ...marqueeBase].map(
+                                    (sp, i) => (
+                                        <div
+                                            key={`${sp.id}-${i}`}
+                                            className="flex shrink-0 items-center gap-3 rounded-full border border-emerald-100 bg-emerald-50 py-1.5 pr-6 pl-1.5 dark:border-emerald-900/50 dark:bg-emerald-950/40"
+                                        >
+                                            <SpeciesPhoto
+                                                src={sp.photo}
+                                                alt={sp.name}
+                                                category={sp.category}
+                                                className="h-11 w-11 shrink-0 rounded-full"
+                                            />
+                                            <div className="text-left">
+                                                <p className="text-sm leading-tight font-bold whitespace-nowrap text-emerald-900 dark:text-emerald-200">
+                                                    {sp.name}
+                                                </p>
+                                                <p className="text-[11px] leading-tight whitespace-nowrap text-emerald-700/80 italic dark:text-emerald-400/80">
+                                                    {sp.scientific}
+                                                </p>
+                                            </div>
                                         </div>
-                                    </div>
-                                ),
-                            )}
-                        </motion.div>
-                    </div>
-                </section>
+                                    ),
+                                )}
+                            </motion.div>
+                        </div>
+                    </section>
                 )}
 
                 {/* ============================================================ */}
@@ -818,11 +796,11 @@ const Welcome = ({ stats, species = [] }: WelcomeProps) => {
                                                         reduceMotion
                                                             ? undefined
                                                             : {
-                                                                  scale: [1, 3],
-                                                                  opacity: [
-                                                                      0.7, 0,
-                                                                  ],
-                                                              }
+                                                                scale: [1, 3],
+                                                                opacity: [
+                                                                    0.7, 0,
+                                                                ],
+                                                            }
                                                     }
                                                     transition={{
                                                         duration: 2,

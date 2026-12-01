@@ -82,7 +82,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/Admin/UserController.php:77
  * @route '/admin/users/{user}/toggle'
  */
-export const toggle = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const toggle = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: toggle.url(args, options),
     method: 'patch',
 })
@@ -97,7 +97,7 @@ toggle.definition = {
  * @see app/Http/Controllers/Admin/UserController.php:77
  * @route '/admin/users/{user}/toggle'
  */
-toggle.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+toggle.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -130,7 +130,7 @@ toggle.url = (args: { user: number | { id: number } } | [user: number | { id: nu
  * @see app/Http/Controllers/Admin/UserController.php:77
  * @route '/admin/users/{user}/toggle'
  */
-toggle.patch = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+toggle.patch = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: toggle.url(args, options),
     method: 'patch',
 })
@@ -140,7 +140,7 @@ toggle.patch = (args: { user: number | { id: number } } | [user: number | { id: 
  * @see app/Http/Controllers/Admin/UserController.php:77
  * @route '/admin/users/{user}/toggle'
  */
-    const toggleForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const toggleForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: toggle.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PATCH',
@@ -155,7 +155,7 @@ toggle.patch = (args: { user: number | { id: number } } | [user: number | { id: 
  * @see app/Http/Controllers/Admin/UserController.php:77
  * @route '/admin/users/{user}/toggle'
  */
-        toggleForm.patch = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        toggleForm.patch = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: toggle.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -171,7 +171,7 @@ toggle.patch = (args: { user: number | { id: number } } | [user: number | { id: 
  * @see app/Http/Controllers/Admin/UserController.php:94
  * @route '/admin/users/{user}/reset-password'
  */
-export const resetPassword = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const resetPassword = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: resetPassword.url(args, options),
     method: 'put',
 })
@@ -186,7 +186,7 @@ resetPassword.definition = {
  * @see app/Http/Controllers/Admin/UserController.php:94
  * @route '/admin/users/{user}/reset-password'
  */
-resetPassword.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+resetPassword.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -219,7 +219,7 @@ resetPassword.url = (args: { user: number | { id: number } } | [user: number | {
  * @see app/Http/Controllers/Admin/UserController.php:94
  * @route '/admin/users/{user}/reset-password'
  */
-resetPassword.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+resetPassword.put = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: resetPassword.url(args, options),
     method: 'put',
 })
@@ -229,7 +229,7 @@ resetPassword.put = (args: { user: number | { id: number } } | [user: number | {
  * @see app/Http/Controllers/Admin/UserController.php:94
  * @route '/admin/users/{user}/reset-password'
  */
-    const resetPasswordForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const resetPasswordForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: resetPassword.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -244,7 +244,7 @@ resetPassword.put = (args: { user: number | { id: number } } | [user: number | {
  * @see app/Http/Controllers/Admin/UserController.php:94
  * @route '/admin/users/{user}/reset-password'
  */
-        resetPasswordForm.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        resetPasswordForm.put = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: resetPassword.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -260,7 +260,7 @@ resetPassword.put = (args: { user: number | { id: number } } | [user: number | {
  * @see app/Http/Controllers/Admin/UserController.php:105
  * @route '/admin/users/{user}'
  */
-export const destroy = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -275,7 +275,7 @@ destroy.definition = {
  * @see app/Http/Controllers/Admin/UserController.php:105
  * @route '/admin/users/{user}'
  */
-destroy.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -308,7 +308,7 @@ destroy.url = (args: { user: number | { id: number } } | [user: number | { id: n
  * @see app/Http/Controllers/Admin/UserController.php:105
  * @route '/admin/users/{user}'
  */
-destroy.delete = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -318,7 +318,7 @@ destroy.delete = (args: { user: number | { id: number } } | [user: number | { id
  * @see app/Http/Controllers/Admin/UserController.php:105
  * @route '/admin/users/{user}'
  */
-    const destroyForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -333,7 +333,7 @@ destroy.delete = (args: { user: number | { id: number } } | [user: number | { id
  * @see app/Http/Controllers/Admin/UserController.php:105
  * @route '/admin/users/{user}'
  */
-        destroyForm.delete = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -349,7 +349,7 @@ destroy.delete = (args: { user: number | { id: number } } | [user: number | { id
  * @see app/Http/Controllers/Admin/UserController.php:30
  * @route '/admin/users/{user}/role'
  */
-export const role = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const role = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: role.url(args, options),
     method: 'patch',
 })
@@ -364,7 +364,7 @@ role.definition = {
  * @see app/Http/Controllers/Admin/UserController.php:30
  * @route '/admin/users/{user}/role'
  */
-role.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+role.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -397,7 +397,7 @@ role.url = (args: { user: number | { id: number } } | [user: number | { id: numb
  * @see app/Http/Controllers/Admin/UserController.php:30
  * @route '/admin/users/{user}/role'
  */
-role.patch = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+role.patch = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: role.url(args, options),
     method: 'patch',
 })
@@ -407,7 +407,7 @@ role.patch = (args: { user: number | { id: number } } | [user: number | { id: nu
  * @see app/Http/Controllers/Admin/UserController.php:30
  * @route '/admin/users/{user}/role'
  */
-    const roleForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const roleForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: role.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PATCH',
@@ -422,7 +422,7 @@ role.patch = (args: { user: number | { id: number } } | [user: number | { id: nu
  * @see app/Http/Controllers/Admin/UserController.php:30
  * @route '/admin/users/{user}/role'
  */
-        roleForm.patch = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        roleForm.patch = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: role.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',

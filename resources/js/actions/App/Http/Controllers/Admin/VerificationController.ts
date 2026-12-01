@@ -82,7 +82,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/Admin/VerificationController.php:24
  * @route '/admin/verifikasi-ahli/{application}'
  */
-export const verify = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const verify = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: verify.url(args, options),
     method: 'patch',
 })
@@ -97,7 +97,7 @@ verify.definition = {
  * @see app/Http/Controllers/Admin/VerificationController.php:24
  * @route '/admin/verifikasi-ahli/{application}'
  */
-verify.url = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+verify.url = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { application: args }
     }
@@ -130,7 +130,7 @@ verify.url = (args: { application: number | { id: number } } | [application: num
  * @see app/Http/Controllers/Admin/VerificationController.php:24
  * @route '/admin/verifikasi-ahli/{application}'
  */
-verify.patch = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+verify.patch = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: verify.url(args, options),
     method: 'patch',
 })
@@ -140,7 +140,7 @@ verify.patch = (args: { application: number | { id: number } } | [application: n
  * @see app/Http/Controllers/Admin/VerificationController.php:24
  * @route '/admin/verifikasi-ahli/{application}'
  */
-    const verifyForm = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const verifyForm = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: verify.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PATCH',
@@ -155,7 +155,7 @@ verify.patch = (args: { application: number | { id: number } } | [application: n
  * @see app/Http/Controllers/Admin/VerificationController.php:24
  * @route '/admin/verifikasi-ahli/{application}'
  */
-        verifyForm.patch = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        verifyForm.patch = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: verify.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -171,7 +171,7 @@ verify.patch = (args: { application: number | { id: number } } | [application: n
  * @see app/Http/Controllers/Admin/VerificationController.php:42
  * @route '/admin/verifikasi-ahli/{application}/kredensial'
  */
-export const downloadCredential = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const downloadCredential = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: downloadCredential.url(args, options),
     method: 'get',
 })
@@ -186,7 +186,7 @@ downloadCredential.definition = {
  * @see app/Http/Controllers/Admin/VerificationController.php:42
  * @route '/admin/verifikasi-ahli/{application}/kredensial'
  */
-downloadCredential.url = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+downloadCredential.url = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { application: args }
     }
@@ -219,7 +219,7 @@ downloadCredential.url = (args: { application: number | { id: number } } | [appl
  * @see app/Http/Controllers/Admin/VerificationController.php:42
  * @route '/admin/verifikasi-ahli/{application}/kredensial'
  */
-downloadCredential.get = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+downloadCredential.get = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: downloadCredential.url(args, options),
     method: 'get',
 })
@@ -228,7 +228,7 @@ downloadCredential.get = (args: { application: number | { id: number } } | [appl
  * @see app/Http/Controllers/Admin/VerificationController.php:42
  * @route '/admin/verifikasi-ahli/{application}/kredensial'
  */
-downloadCredential.head = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+downloadCredential.head = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: downloadCredential.url(args, options),
     method: 'head',
 })
@@ -238,7 +238,7 @@ downloadCredential.head = (args: { application: number | { id: number } } | [app
  * @see app/Http/Controllers/Admin/VerificationController.php:42
  * @route '/admin/verifikasi-ahli/{application}/kredensial'
  */
-    const downloadCredentialForm = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const downloadCredentialForm = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: downloadCredential.url(args, options),
         method: 'get',
     })
@@ -248,7 +248,7 @@ downloadCredential.head = (args: { application: number | { id: number } } | [app
  * @see app/Http/Controllers/Admin/VerificationController.php:42
  * @route '/admin/verifikasi-ahli/{application}/kredensial'
  */
-        downloadCredentialForm.get = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        downloadCredentialForm.get = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: downloadCredential.url(args, options),
             method: 'get',
         })
@@ -257,7 +257,7 @@ downloadCredential.head = (args: { application: number | { id: number } } | [app
  * @see app/Http/Controllers/Admin/VerificationController.php:42
  * @route '/admin/verifikasi-ahli/{application}/kredensial'
  */
-        downloadCredentialForm.head = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        downloadCredentialForm.head = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: downloadCredential.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
