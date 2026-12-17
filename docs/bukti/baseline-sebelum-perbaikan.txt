@@ -1,0 +1,772 @@
+
+   FAIL  Tests\Feature\Auth\AuthenticationTest
+  ✓ login screen can be rendered                                                                                 1.67s  
+  ⨯ users can authenticate using the login screen                                                                0.20s  
+  ⨯ users with two factor enabled are redirected to two factor challenge                                         0.05s  
+  ⨯ users can not authenticate with invalid password                                                             0.05s  
+  ⨯ users can logout                                                                                             0.07s  
+  ⨯ users are rate limited                                                                                       0.06s  
+
+   FAIL  Tests\Feature\Auth\EmailVerificationTest
+  ⨯ email verification screen can be rendered                                                                    0.11s  
+  ⨯ email can be verified                                                                                        0.06s  
+  ⨯ email is not verified with invalid hash                                                                      0.07s  
+  ⨯ email is not verified with invalid user id                                                                   0.06s  
+  ⨯ verified user is redirected to dashboard from verification prompt                                            0.06s  
+  ⨯ already verified user visiting verification link is redirected without firing event again                    0.07s  
+
+   FAIL  Tests\Feature\Auth\LoginAndLogoutTest
+  ⨯ user terdaftar dapat masuk dan diarahkan ke dashboard
+  ⨯ login dengan password salah ditolak dan tidak membuat sesi
+  ⨯ email yang tidak terdaftar tidak dapat masuk
+  ⨯ halaman login bisa dibuka tamu
+  ⨯ user yang sudah masuk dapat keluar dan sesinya dibersihkan
+  ⨯ akun yang dinonaktifkan admin masih bisa masuk (celah keamanan yang belum ditangani)
+
+   FAIL  Tests\Feature\Auth\PasswordConfirmationTest
+  ⨯ confirm password screen can be rendered                                                                      0.06s  
+  ✓ password confirmation requires authentication                                                                0.05s  
+
+   FAIL  Tests\Feature\Auth\PasswordResetTest
+  ✓ reset password link screen can be rendered                                                                   0.05s  
+  ⨯ reset password link can be requested                                                                         0.06s  
+  ⨯ reset password screen can be rendered                                                                        0.05s  
+  ⨯ password can be reset with valid token                                                                       0.05s  
+  ⨯ password cannot be reset with invalid token                                                                  0.07s  
+
+   FAIL  Tests\Feature\Auth\RegistrationTest
+  ✓ registration screen can be rendered                                                                          0.08s  
+  ⨯ new users can register                                                                                       4.06s  
+
+   FAIL  Tests\Feature\Auth\TwoFactorChallengeTest
+  ✓ two factor challenge redirects to login when not authenticated                                               0.06s  
+  ⨯ two factor challenge can be rendered                                                                         0.05s  
+
+   FAIL  Tests\Feature\Auth\VerificationNotificationTest
+  ⨯ sends verification notification                                                                              0.07s  
+  ⨯ does not send verification notification if email is verified                                                 0.06s  
+
+   FAIL  Tests\Feature\Settings\PasswordUpdateTest
+  ⨯ password update page is displayed                                                                            0.07s  
+  ⨯ password can be updated                                                                                      0.07s  
+  ⨯ correct password must be provided to update password                                                         0.06s  
+
+   FAIL  Tests\Feature\Settings\ProfileUpdateTest
+  ⨯ profile page is displayed                                                                                    0.07s  
+  ⨯ profile information can be updated                                                                           0.06s  
+  ⨯ email verification status is unchanged when the email address is unchanged                                   0.05s  
+  ⨯ user can delete their account                                                                                0.06s  
+  ⨯ correct password must be provided to delete account                                                          0.05s  
+
+   FAIL  Tests\Feature\Settings\TwoFactorAuthenticationTest
+  ⨯ two factor settings page can be rendered                                                                     0.08s  
+  ⨯ two factor settings page requires password confirmation when enabled                                         0.05s  
+  ⨯ two factor settings page does not requires password confirmation when disabled                               0.06s  
+  ⨯ two factor settings page returns forbidden response when two factor is disabled                              0.05s  
+
+   FAIL  Tests\Feature\DashboardTest
+  ✓ guests are redirected to the login page                                                                      0.08s  
+  ⨯ authenticated users can visit the dashboard                                                                  0.06s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ returns a successful response                                                                                0.08s  
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                                                            0.01s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\AuthenticationTest > users can authenticate using the login screen       QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Mattie Gerhold, lortiz@example.net, 2026-12-17 01:36:35, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., 1yErxAAn8K, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\AuthenticationTest > users with two factor enabled are redirected to t…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Marco Gislason, trantow.ottilie@example.org, 2026-12-17 01:36:35, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., FNf6oBFWXc, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\AuthenticationTest > users can not authenticate with invalid password    QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Saige Schumm, lang.eric@example.org, 2026-12-17 01:36:35, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., 4EufgHzJzN, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\AuthenticationTest > users can logout                                    QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Lilly Feest MD, annamarie33@example.com, 2026-12-17 01:36:35, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., cuvUkkmpg2, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\AuthenticationTest > users are rate limited                              QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Mr. Eloy Mraz DDS, awitting@example.com, 2026-12-17 01:36:35, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., sqUAbEm8X6, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\EmailVerificationTest > email verification screen can be rendered        QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Amiya Weber, gay.fritsch@example.net, ?, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., qc8QcA5At3, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\EmailVerificationTest > email can be verified                            QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Olaf Gutmann, bauch.harvey@example.net, ?, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., YHliBVAtyE, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\EmailVerificationTest > email is not verified with invalid hash          QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Milan Treutel, keegan.fahey@example.com, ?, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., QYhPpEUZft, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\EmailVerificationTest > email is not verified with invalid user id       QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Vito Reichert, considine.lizzie@example.net, ?, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., kNail3bz8Y, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\EmailVerificationTest > verified user is redirected to dashboard from…   QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Landen Stehr, josiane31@example.com, 2026-12-17 01:36:35, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., ONOMFl3G4r, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\EmailVerificationTest > already verified user visiting verification li…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Abbey Rau, jefferey.hermann@example.com, 2026-12-17 01:36:35, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., TxSst1v57z, ?, ?, ?, 1, 2026-12-17 01:36:35, 2026-12-17 01:36:35))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\LoginAndLogoutTest > user terdaftar dapat masuk dan diarahkan ke dashboard        Error   
+  Call to undefined function seedRoles()
+
+  at tests\Feature\Auth\LoginAndLogoutTest.php:6
+      2▕ 
+      3▕ use App\Models\User;
+      4▕ 
+      5▕ beforeEach(function () {
+  ➜   6▕     seedRoles();
+      7▕ });
+      8▕ 
+      9▕ test('user terdaftar dapat masuk dan diarahkan ke dashboard', function () {
+     10▕     $user = citizenUser(['password' => 'RahasiaKuat123!']);
+
+  1   tests\Feature\Auth\LoginAndLogoutTest.php:6
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\LoginAndLogoutTest > login dengan password salah ditolak dan tidak membuat sesi   Error   
+  Call to undefined function seedRoles()
+
+  at tests\Feature\Auth\LoginAndLogoutTest.php:6
+      2▕ 
+      3▕ use App\Models\User;
+      4▕ 
+      5▕ beforeEach(function () {
+  ➜   6▕     seedRoles();
+      7▕ });
+      8▕ 
+      9▕ test('user terdaftar dapat masuk dan diarahkan ke dashboard', function () {
+     10▕     $user = citizenUser(['password' => 'RahasiaKuat123!']);
+
+  1   tests\Feature\Auth\LoginAndLogoutTest.php:6
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\LoginAndLogoutTest > email yang tidak terdaftar tidak dapat masuk                 Error   
+  Call to undefined function seedRoles()
+
+  at tests\Feature\Auth\LoginAndLogoutTest.php:6
+      2▕ 
+      3▕ use App\Models\User;
+      4▕ 
+      5▕ beforeEach(function () {
+  ➜   6▕     seedRoles();
+      7▕ });
+      8▕ 
+      9▕ test('user terdaftar dapat masuk dan diarahkan ke dashboard', function () {
+     10▕     $user = citizenUser(['password' => 'RahasiaKuat123!']);
+
+  1   tests\Feature\Auth\LoginAndLogoutTest.php:6
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\LoginAndLogoutTest > halaman login bisa dibuka tamu                               Error   
+  Call to undefined function seedRoles()
+
+  at tests\Feature\Auth\LoginAndLogoutTest.php:6
+      2▕ 
+      3▕ use App\Models\User;
+      4▕ 
+      5▕ beforeEach(function () {
+  ➜   6▕     seedRoles();
+      7▕ });
+      8▕ 
+      9▕ test('user terdaftar dapat masuk dan diarahkan ke dashboard', function () {
+     10▕     $user = citizenUser(['password' => 'RahasiaKuat123!']);
+
+  1   tests\Feature\Auth\LoginAndLogoutTest.php:6
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\LoginAndLogoutTest > user yang sudah masuk dapat keluar dan sesinya dibersihkan   Error   
+  Call to undefined function seedRoles()
+
+  at tests\Feature\Auth\LoginAndLogoutTest.php:6
+      2▕ 
+      3▕ use App\Models\User;
+      4▕ 
+      5▕ beforeEach(function () {
+  ➜   6▕     seedRoles();
+      7▕ });
+      8▕ 
+      9▕ test('user terdaftar dapat masuk dan diarahkan ke dashboard', function () {
+     10▕     $user = citizenUser(['password' => 'RahasiaKuat123!']);
+
+  1   tests\Feature\Auth\LoginAndLogoutTest.php:6
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\LoginAndLogoutTest > akun yang dinonaktifkan admin masih bisa masuk (celah keam…  Error   
+  Call to undefined function seedRoles()
+
+  at tests\Feature\Auth\LoginAndLogoutTest.php:6
+      2▕ 
+      3▕ use App\Models\User;
+      4▕ 
+      5▕ beforeEach(function () {
+  ➜   6▕     seedRoles();
+      7▕ });
+      8▕ 
+      9▕ test('user terdaftar dapat masuk dan diarahkan ke dashboard', function () {
+     10▕     $user = citizenUser(['password' => 'RahasiaKuat123!']);
+
+  1   tests\Feature\Auth\LoginAndLogoutTest.php:6
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\PasswordConfirmationTest > confirm password screen can be rendered       QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Maureen Cremin, christiana17@example.org, 2026-12-17 01:36:36, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., BCrrrTAcKE, ?, ?, ?, 1, 2026-12-17 01:36:36, 2026-12-17 01:36:36))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\PasswordResetTest > reset password link can be requested                 QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Lisandro Prohaska, gskiles@example.net, 2026-12-17 01:36:36, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., 3POb7nqhGG, ?, ?, ?, 1, 2026-12-17 01:36:36, 2026-12-17 01:36:36))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\PasswordResetTest > reset password screen can be rendered                QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Karlie Langworth, leone76@example.org, 2026-12-17 01:36:36, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., VH3YV5oKSW, ?, ?, ?, 1, 2026-12-17 01:36:36, 2026-12-17 01:36:36))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\PasswordResetTest > password can be reset with valid token               QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Domenic Bergnaum, batz.odessa@example.org, 2026-12-17 01:36:36, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., uMkPhzetSC, ?, ?, ?, 1, 2026-12-17 01:36:36, 2026-12-17 01:36:36))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\PasswordResetTest > password cannot be reset with invalid token          QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Joel Gulgowski, kling.marquise@example.org, 2026-12-17 01:36:36, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., QrN7FBDX6G, ?, ?, ?, 1, 2026-12-17 01:36:36, 2026-12-17 01:36:36))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\RegistrationTest > new users can register                                                 
+  The user is not authenticated
+Failed asserting that false is true.
+
+  at tests\Feature\Auth\RegistrationTest.php:17
+     13▕         'password' => 'password',
+     14▕         'password_confirmation' => 'password',
+     15▕     ]);
+     16▕ 
+  ➜  17▕     $this->assertAuthenticated();
+     18▕     $response->assertRedirect(route('dashboard', absolute: false));
+     19▕ });
+     20▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\TwoFactorChallengeTest > two factor challenge can be rendered            QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Mr. Bertram Dickinson, cristian.runolfsdottir@example.net, 2026-12-17 01:36:40, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., V2XIPa8t2E, ?, ?, ?, 1, 2026-12-17 01:36:40, 2026-12-17 01:36:40))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\VerificationNotificationTest > sends verification notification           QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Virgie Zboncak, nitzsche.carmelo@example.com, ?, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., mBn1p6G2ZJ, ?, ?, ?, 1, 2026-12-17 01:36:40, 2026-12-17 01:36:40))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Auth\VerificationNotificationTest > does not send verification notification…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Prof. Brett Cassin I, rippin.rafaela@example.com, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., yTtvTLcOUm, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\PasswordUpdateTest > password update page is displayed               QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Mrs. Iliana Bergstrom Sr., tremaine54@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., rL0rL5gZpn, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\PasswordUpdateTest > password can be updated                         QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Brett Mueller, gcrona@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., 6MHT2Gu7i1, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\PasswordUpdateTest > correct password must be provided to update p…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Miss Alena Powlowski II, evan.skiles@example.com, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., FHbQ8xbMQB, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\ProfileUpdateTest > profile page is displayed                        QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Russell Spinka, gabe.hagenes@example.net, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., Rw5tDGxTkF, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\ProfileUpdateTest > profile information can be updated               QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Llewellyn Nienow, janelle84@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., o1AuSZICMb, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\ProfileUpdateTest > email verification status is unchanged when th…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Reed Mraz III, considine.nicola@example.net, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., xMfsb2PfjQ, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\ProfileUpdateTest > user can delete their account                    QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Mercedes Kovacek, judy55@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., ZKVfxIniSM, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\ProfileUpdateTest > correct password must be provided to delete ac…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Prof. Kaylah Muller, abshire.rowan@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., Eu8gAdxy0T, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\TwoFactorAuthenticationTest > two factor settings page can be rend…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Bertram Stark, kristoffer.koch@example.net, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., pQjPreYCxu, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\TwoFactorAuthenticationTest > two factor settings page requires pa…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Alberto Kunze, skiles.kaylin@example.com, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., ioMGW81zRa, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\TwoFactorAuthenticationTest > two factor settings page does not re…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Florian Osinski, hipolito.orn@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., Xjr8ZOZi31, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Settings\TwoFactorAuthenticationTest > two factor settings page returns for…  QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Sandra Donnelly, rosendo20@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., odPi42djxq, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\DashboardTest > authenticated users can visit the dashboard                   QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "two_factor_secret", "two_factor_recovery_codes", "two_factor_confirmed_at", "is_active", "updated_at", "created_at") values (Frederick Hettinger Sr., gmuller@example.org, 2026-12-17 01:36:41, $2y$04$5v/lxTFqqcS97aFCaLyFoeSSQA/xa6Y9IzT9EPzwO/xjJPma6.vn., RW8uTR0J9f, ?, ?, ?, 1, 2026-12-17 01:36:41, 2026-12-17 01:36:41))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581▕ 
+    582▕             $this->recordsHaveBeenModified();
+    583▕ 
+  ➜ 584▕             return $statement->execute();
+    585▕         });
+    586▕     }
+    587▕ 
+    588▕     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+
+  Tests:    39 failed, 8 passed (12 assertions)
+  Duration: 9.45s
+
