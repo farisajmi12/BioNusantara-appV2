@@ -32,6 +32,7 @@ class UserFactory extends Factory
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+            'role_id' => 3,
             'is_active' => true,
         ];
     }
@@ -56,5 +57,37 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
             'two_factor_confirmed_at' => now(),
         ]);
+    }
+
+    /**
+     * Akun administrator (role_id 1).
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => ['role_id' => 1]);
+    }
+
+    /**
+     * Akun pakar / expert (role_id 2).
+     */
+    public function expert(): static
+    {
+        return $this->state(fn (array $attributes) => ['role_id' => 2]);
+    }
+
+    /**
+     * Akun citizen scientist / user biasa (role_id 3).
+     */
+    public function citizen(): static
+    {
+        return $this->state(fn (array $attributes) => ['role_id' => 3]);
+    }
+
+    /**
+     * Akun yang dinonaktifkan admin.
+     */
+    public function inactive(): static
+    {
+        return $this->state(fn (array $attributes) => ['is_active' => false]);
     }
 }
