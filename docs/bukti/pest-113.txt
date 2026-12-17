@@ -1,0 +1,165 @@
+
+   PASS  Tests\Unit\Authorization\RoleCheckMiddlewareTest
+  ✓ tamu yang belum login selalu diarahkan ke halaman login                                                      0.65s  
+  ✓ user dengan role yang diminta boleh melanjutkan request                                                      0.07s  
+  ✓ user dengan role berbeda ditolak dan dilempar ke dashboard                                                   0.04s  
+  ✓ middleware menerima lebih dari satu role sekaligus                                                           0.06s  
+  ✓ nama role yang tidak dikenal tidak pernah membuka akses                                                      0.04s  
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                                                            0.10s  
+
+   PASS  Tests\Unit\Mail\ExpertApplicationMailTest
+  ✓ email konfirmasi pengajuan memuat nama pendaftar dan institusi asalnya                                       0.28s  
+  ✓ email penolakan memuat alasan penolakan yang ditulis admin                                                   0.10s  
+  ✓ email persetujuan memberi tahu bahwa fitur pakar sudah terbuka                                               0.06s  
+
+   PASS  Tests\Unit\Models\ModelSecurityTest
+  ✓ password user otomatis di-hash, tidak pernah tersimpan apa adanya                                            0.06s  
+  ✓ password dan data sensitif lain disembunyikan saat user diserialisasi                                        0.05s  
+  ✓ kolom is_valid verifikasi selalu dibaca sebagai boolean                                                      0.05s  
+  ✓ tanggal reviewed_at pengajuan pakar otomatis di-cast menjadi objek tanggal                                   0.06s  
+
+   PASS  Tests\Feature\Admin\ManageUsersTest
+  ✓ admin dapat menonaktifkan lalu mengaktifkan kembali akun user                                                1.03s  
+  ✓ admin dapat mereset password user                                                                            0.07s  
+  ✓ reset password dengan password terlalu pendek ditolak                                                        0.07s  
+  ✓ admin dapat mengubah otoritas user menjadi pakar                                                             0.06s  
+  ✓ perubahan otoritas dengan role_id yang tidak ada ditolak validasi                                            0.06s  
+  ✓ admin tidak dapat menghapus akunnya sendiri                                                                  0.05s  
+  ✓ admin dapat menghapus akun user lain                                                                         0.06s  
+  ✓ pakar tidak dapat mengubah status akun user                                                                  0.06s  
+  ✓ user biasa tidak dapat menghapus akun lain                                                                   0.06s  
+  ✓ admin tidak melihat akunnya sendiri di daftar kelola user                                                    0.09s  
+
+   PASS  Tests\Feature\Auth\AuthenticationTest
+  ✓ login screen can be rendered                                                                                 0.08s  
+  ✓ users can authenticate using the login screen                                                                0.08s  
+  ✓ users with two factor enabled are redirected to two factor challenge                                         0.06s  
+  ✓ users can not authenticate with invalid password                                                             0.06s  
+  ✓ users can logout                                                                                             0.05s  
+  ✓ users are rate limited                                                                                       0.06s  
+
+   PASS  Tests\Feature\Auth\EmailVerificationTest
+  ✓ email verification screen can be rendered                                                                    0.07s  
+  ✓ email can be verified                                                                                        0.06s  
+  ✓ email is not verified with invalid hash                                                                      0.06s  
+  ✓ email is not verified with invalid user id                                                                   0.07s  
+  ✓ verified user is redirected to dashboard from verification prompt                                            0.07s  
+  ✓ already verified user visiting verification link is redirected without firing event again                    0.06s  
+
+   PASS  Tests\Feature\Auth\LoginAndLogoutTest
+  ✓ user terdaftar dapat masuk dan diarahkan ke dashboard                                                        0.08s  
+  ✓ login dengan password salah ditolak dan tidak membuat sesi                                                   0.09s  
+  ✓ email yang tidak terdaftar tidak dapat masuk                                                                 0.08s  
+  ✓ halaman login bisa dibuka tamu                                                                               0.07s  
+  ✓ user yang sudah masuk dapat keluar dan sesinya dibersihkan                                                   0.05s  
+  ✓ akun yang dinonaktifkan admin masih bisa masuk (celah keamanan yang belum ditangani)                         0.06s  
+
+   PASS  Tests\Feature\Auth\PasswordConfirmationTest
+  ✓ confirm password screen can be rendered                                                                      0.10s  
+  ✓ password confirmation requires authentication                                                                0.06s  
+
+   PASS  Tests\Feature\Auth\PasswordResetTest
+  ✓ reset password link screen can be rendered                                                                   0.06s  
+  ✓ reset password link can be requested                                                                         0.27s  
+  ✓ reset password screen can be rendered                                                                        0.29s  
+  ✓ password can be reset with valid token                                                                       0.30s  
+  ✓ password cannot be reset with invalid token                                                                  0.28s  
+
+   PASS  Tests\Feature\Auth\RegistrationTest
+  ✓ registration screen can be rendered                                                                          0.08s  
+  ✓ new users can register                                                                                       0.11s  
+
+   PASS  Tests\Feature\Auth\TwoFactorChallengeTest
+  ✓ two factor challenge redirects to login when not authenticated                                               0.06s  
+  ✓ two factor challenge can be rendered                                                                         0.07s  
+
+   PASS  Tests\Feature\Auth\VerificationNotificationTest
+  ✓ sends verification notification                                                                              0.06s  
+  ✓ does not send verification notification if email is verified                                                 0.06s  
+
+   PASS  Tests\Feature\Authorization\RoleAccessTest
+  ✓ tamu diarahkan ke halaman login saat membuka area admin                                                      0.08s  
+  ✓ admin dapat membuka halaman kelola user                                                                      0.08s  
+  ✓ user biasa ditolak saat membuka area admin                                                                   0.07s  
+  ✓ pakar tidak dapat membuka area admin                                                                         0.06s  
+  ✓ user biasa tidak dapat membuka halaman verifikasi pakar                                                      0.08s  
+  ✓ pakar dapat membuka halaman verifikasi observasi                                                             0.07s  
+  ✓ user biasa tidak dapat menembus route pakar untuk memverifikasi observasi                                    0.06s  
+  ✓ pengguna yang belum verifikasi email dialihkan ke halaman verifikasi                                         0.06s  
+
+   PASS  Tests\Feature\DashboardTest
+  ✓ guests are redirected to the login page                                                                      0.06s  
+  ✓ authenticated users can visit the dashboard                                                                  0.06s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ returns a successful response                                                                                0.06s  
+
+   PASS  Tests\Feature\ExpertApplication\SubmitExpertApplicationTest
+  ✓ tamu dapat mengajukan diri sebagai pakar: akun, pengajuan, dan email terkirim                                0.11s  
+  ✓ kredensial disimpan di disk privat, bukan di folder publik                                                   0.07s  
+  ✓ bio yang terlalu pendek ditolak                                                                              0.07s  
+  ✓ kredensial harus berupa pdf atau gambar                                                                      0.07s  
+  ✓ email yang sudah terdaftar tidak dapat dipakai mengajukan pakar sebagai tamu                                 0.07s  
+  ✓ password yang terlalu pendek saat mendaftar pakar ditolak                                                    0.06s  
+  ✓ konfirmasi password yang tidak sama ditolak                                                                  0.05s  
+  ✓ pengguna yang masih punya pengajuan pending tidak dapat mengajukan lagi                                      0.07s  
+  ✓ admin dan pakar diarahkan ke dashboard saat membuka form pengajuan pakar                                     0.09s  
+  ✓ form pengajuan pakar dapat dibuka tamu                                                                       0.09s  
+  ✓ route pengajuan pakar dibatasi 5 permintaan per menit                                                        0.10s  
+
+   PASS  Tests\Feature\Expert\VerifyObservationTest
+  ✓ pakar dapat menyetujui observasi pending dan statusnya menjadi verified                                      0.08s  
+  ✓ permintaan Inertia menerima header X-Inertia-Location saat verifikasi disetujui                              0.07s  
+  ✓ pakar dapat menolak observasi dan datanya tidak dihapus                                                      0.07s  
+  ✓ observasi yang sudah diverifikasi tidak dapat diverifikasi dua kali                                          0.06s  
+  ✓ verifikasi dengan observation_id yang tidak ada ditolak validasi                                             0.07s  
+  ✓ pakar dapat melihat ringkasan statistik verifikasinya sendiri                                                0.14s  
+  ✓ hanya observasi berstatus pending yang muncul di daftar tunggu pakar                                         0.09s  
+
+   PASS  Tests\Feature\Observation\MissingPageComponentTest
+  ✓ TEMUAN: halaman daftar observasi, detail observasi, dan statistik pakar mengembalikan HTTP 500               7.58s  
+
+   PASS  Tests\Feature\Observation\ObservationAccessTest
+  ✓ pengguna hanya melihat observasi miliknya sendiri di halaman riwayat                                         0.07s  
+  ✓ pengguna tidak dapat membuka detail observasi milik orang lain                                               0.06s  
+  ✓ pengguna tidak dapat menghapus observasi milik orang lain                                                    0.06s  
+  ✓ observasi yang sudah diverifikasi pakar tidak dapat dihapus pengguna                                         0.06s  
+  ✓ observasi yang sudah diverifikasi pakar tidak dapat diedit pengguna                                          0.07s  
+  ✓ pengguna dapat menghapus observasinya sendiri beserta file fotonya                                           0.08s  
+  ✓ halaman riwayat hanya menampilkan observasi yang belum terverifikasi                                         0.09s  
+  ✓ halaman kontribusi hanya menampilkan observasi terverifikasi                                                 0.09s  
+
+   PASS  Tests\Feature\Observation\SubmitObservationTest
+  ✓ pengiriman tanpa foto dan tanpa koordinat ditolak validasi                                                   0.09s  
+  ✓ berkas selain gambar tidak diterima sebagai foto observasi                                                   0.09s  
+  ✓ kategori di luar daftar resmi ditolak                                                                        0.10s  
+  ✓ status selain draft atau pending ditolak                                                                     0.08s  
+  ✓ draft tersimpan ke database beserta fotonya tanpa memanggil AI                                               0.09s  
+  ✓ observasi pending tersimpan lengkap dengan hasil prediksi AI                                                 0.15s  
+  ✓ kategori auto ditimpa oleh kategori hasil deteksi AI                                                         0.08s  
+  ✓ observasi tetap tersimpan walau server AI sedang mati                                                        0.09s  
+  ✓ respon error dari server AI tidak menggagalkan penyimpanan observasi                                         0.09s  
+
+   PASS  Tests\Feature\Settings\PasswordUpdateTest
+  ✓ password update page is displayed                                                                            0.12s  
+  ✓ password can be updated                                                                                      0.09s  
+  ✓ correct password must be provided to update password                                                         0.09s  
+
+   PASS  Tests\Feature\Settings\ProfileUpdateTest
+  ✓ profile page is displayed                                                                                    0.08s  
+  ✓ profile information can be updated                                                                           0.06s  
+  ✓ email verification status is unchanged when the email address is unchanged                                   0.07s  
+  ✓ user can delete their account                                                                                0.06s  
+  ✓ correct password must be provided to delete account                                                          0.07s  
+
+   PASS  Tests\Feature\Settings\TwoFactorAuthenticationTest
+  ✓ two factor settings page can be rendered                                                                     0.08s  
+  ✓ two factor settings page requires password confirmation when enabled                                         0.06s  
+  ✓ two factor settings page does not requires password confirmation when disabled                               0.07s  
+  ✓ two factor settings page returns forbidden response when two factor is disabled                              0.06s  
+
+  Tests:    113 passed (429 assertions)
+  Duration: 19.55s
+

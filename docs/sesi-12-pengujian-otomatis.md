@@ -3,9 +3,10 @@
 Dokumen ini adalah laporan sekaligus rencana pengujian untuk tugas **Sesi #12: Automated Testing**
 pada proyek `farisajmi12/BioNusantara-appV2` (Laravel 12 + Inertia + Fortify + Pest).
 
-- Cabang kerja: `tugas-sesi12-automated-testing`
-- Perintah menjalankan: `php vendor/bin/pest`
-- Hasil terakhir: **112 test lulus, 425 assertion, ± 12 detik** (bukti mentah: `docs/bukti/run-final.txt`)
+- Cabang kerja: `tugas-sesi12-automated-testing` (suite Pest) dan `feat/e2e-playwright` (suite browser)
+- Perintah menjalankan: `php vendor/bin/pest` dan `npm run e2e`
+- Hasil terakhir: **113 test Pest lulus, 429 assertion, ± 20 detik** + **17 test browser Playwright lulus, ± 28 detik**
+  (bukti mentah: `docs/bukti/run-final.txt` untuk Pest; bagian 10 untuk Playwright)
 
 ---
 
@@ -223,3 +224,51 @@ php vendor/bin/pest tests/Feature/Authorization tests/Unit/Authorization
 # 5. Menjalankan test yang mendokumentasikan temuan keamanan akun nonaktif
 php vendor/bin/pest --filter="dinonaktifkan admin"
 ```
+
+---
+
+## 10. Tambahan: pengujian browser (E2E) dengan Playwright
+
+Tugas ini juga menyebut Playwright, jadi ditambahkan lapisan pengujian **browser** pada cabang
+`feat/e2e-playwright`. Suite ini terpisah dari Pest: Playwright membuka Chromium sungguhan,
+mengisi formulir, dan memeriksa halaman yang benar-benar dilihat pengguna.
+
+**Catatan istilah:** PHPUnit adalah mesin pengujian PHP yang sudah dipakai (Pest 3 berjalan di
+atas PHPUnit 11, dikonfigurasi lewat `phpunit.xml`), sedangkan Playwright menguji lapisan browser.
+Situs resmi keduanya: `phpunit.de` dan `playwright.dev` (`phpunit.com` sendiri hanya halaman parkir
+domain, dan `playwright.com` mengalihkan ke `playwright.dev`).
+
+| Berkas spec | Jumlah test | Cakupan |
+|---|---|---|
+| `e2e/tests/beranda.spec.ts` | 2 | Beranda publik, halaman jelajah (tab peta dan galeri) |
+| `e2e/tests/autentikasi.spec.ts` | 4 | Form login, password salah, login user, login admin |
+| `e2e/tests/otorisasi.spec.ts` | 6 | Tamu, user, pakar, admin pada `/admin/users` dan `/expert/verifikasi` |
+| `e2e/tests/observasi.spec.ts` | 3 | Form observasi, pencegahan kirim tanpa lokasi, akses tamu |
+| `e2e/tests/pengajuan-pakar.spec.ts` | 2 | Form pengajuan pakar dan validasi bio |
+| **Total** | **17 test** | Chromium, 28 detik |
+
+Cara menjalankan:
+
+```bash
+npm run e2e:prepare   # siapkan database SQLite khusus E2E + seeder E2ESeeder
+npm run build         # bangun aset produksi (Playwright menguji aset nyata)
+npm run e2e           # jalankan 17 test browser
+npm run e2e:report    # buka laporan HTML
+```
+
+Peralatan E2E yang ditambahkan: `.env.e2e`, `database/seeders/E2ESeeder.php`,
+`playwright.config.ts`, dan workflow CI `.github/workflows/browser-tests.yml`.
+
+### Temuan baru dari lapisan browser
+
+Menjalankan Playwright menuntut aset produksi, sehingga berkas `public/hot` (penanda Vite dev
+server yang ternyata ter-commit) harus dihapus. Setelah dihapus, **tiga halaman rusak terbongkar**:
+
+| Halaman | Penyebab | Status |
+|---|---|---|
+| `/user/observasi` (daftar observasi pengguna) | controller merender komponen `user/observasi` yang berkasnya tidak ada, sehingga Vite melempar `ViewException: Unable to locate file in Vite manifest` | **HTTP 500**, dikunci di `tests/Feature/Observation/MissingPageComponentTest.php` |
+| `/user/observasi/{id}` (detail observasi) | komponen `User/Observation/Show` tidak ada | **HTTP 500** |
+| `/expert/statistik` | komponen `expert/statistics/index` tidak ada | **HTTP 500** |
+
+Sebelum `public/hot` dihapus, Vite berjalan dalam mode dev sehingga pencarian berkas di manifest
+tidak dilakukan dan kerusakan ini tersembunyi dari pengujian HTTP.
