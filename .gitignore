@@ -76,3 +76,9 @@ Thumbs.db
 /.zed/
 npm-debug.log*
 yarn-error.log*
+
+# Pengujian browser (Playwright)
+/database/e2e.sqlite
+/e2e/report/
+/test-results/
+/playwright-report/

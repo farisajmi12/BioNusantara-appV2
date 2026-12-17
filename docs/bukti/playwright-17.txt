@@ -1,0 +1,23 @@
+npm warn Unknown project config "public-hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running 17 tests using 1 worker
+
+  ok  1 [chromium] › e2e\tests\autentikasi.spec.ts:5:5 › Autentikasi lewat browser › halaman login menampilkan formulir yang lengkap (950ms)
+  ok  2 [chromium] › e2e\tests\autentikasi.spec.ts:20:5 › Autentikasi lewat browser › password salah menampilkan pesan error dan tetap di halaman login (1.2s)
+  ok  3 [chromium] › e2e\tests\autentikasi.spec.ts:32:5 › Autentikasi lewat browser › user terdaftar dapat masuk dan diarahkan ke dashboard (1.4s)
+  ok  4 [chromium] › e2e\tests\autentikasi.spec.ts:41:5 › Autentikasi lewat browser › admin masuk dan tetap diarahkan ke dashboard yang sama (1.3s)
+  ok  5 [chromium] › e2e\tests\beranda.spec.ts:4:5 › Halaman publik › beranda menampilkan hero dan tautan masuk (1.5s)
+  ok  6 [chromium] › e2e\tests\beranda.spec.ts:15:5 › Halaman publik › halaman jelajah terbuka tanpa login dan menampilkan data spesies (1.5s)
+  ok  7 [chromium] › e2e\tests\observasi.spec.ts:5:5 › Form observasi › user dapat membuka form pengiriman observasi (1.8s)
+  ok  8 [chromium] › e2e\tests\observasi.spec.ts:21:5 › Form observasi › mengirim tanpa lokasi dan foto dicegah dengan pesan kesalahan (1.9s)
+  ok  9 [chromium] › e2e\tests\observasi.spec.ts:40:5 › Form observasi › tamu tidak dapat membuka form observasi (795ms)
+  ok 10 [chromium] › e2e\tests\otorisasi.spec.ts:5:5 › Otorisasi berbasis peran lewat browser › tamu yang membuka area admin dialihkan ke halaman login (881ms)
+  ok 11 [chromium] › e2e\tests\otorisasi.spec.ts:14:5 › Otorisasi berbasis peran lewat browser › user biasa ditolak dari area admin (1.8s)
+  ok 12 [chromium] › e2e\tests\otorisasi.spec.ts:21:5 › Otorisasi berbasis peran lewat browser › pakar juga ditolak dari area admin (1.8s)
+  ok 13 [chromium] › e2e\tests\otorisasi.spec.ts:28:5 › Otorisasi berbasis peran lewat browser › admin dapat membuka halaman manajemen pengguna (1.8s)
+  ok 14 [chromium] › e2e\tests\otorisasi.spec.ts:36:5 › Otorisasi berbasis peran lewat browser › user biasa tidak dapat membuka area verifikasi pakar (1.8s)
+  ok 15 [chromium] › e2e\tests\otorisasi.spec.ts:45:5 › Otorisasi berbasis peran lewat browser › pakar dapat membuka area verifikasi pakar (1.8s)
+  ok 16 [chromium] › e2e\tests\pengajuan-pakar.spec.ts:10:5 › Pengajuan menjadi pakar › tamu dapat membuka form pengajuan pakar (811ms)
+  ok 17 [chromium] › e2e\tests\pengajuan-pakar.spec.ts:21:5 › Pengajuan menjadi pakar › bio yang terlalu pendek ditolak validasi (1.2s)
+
+  17 passed (28.3s)

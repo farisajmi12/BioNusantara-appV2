@@ -15,19 +15,20 @@ beforeEach(function () {
 |--------------------------------------------------------------------------
 */
 
-test('pengguna hanya melihat observasi miliknya sendiri di daftar', function () {
+test('pengguna hanya melihat observasi miliknya sendiri di halaman riwayat', function () {
     $mine = citizenUser();
     $other = citizenUser();
 
-    Observation::factory()->count(2)->create(['user_id' => $mine->id]);
-    Observation::factory()->count(3)->create(['user_id' => $other->id]);
+    Observation::factory()->count(2)->create(['user_id' => $mine->id, 'status' => 'pending']);
+    Observation::factory()->count(3)->create(['user_id' => $other->id, 'status' => 'pending']);
 
-    // Catatan: pengecekan nama komponen Inertia dilewati karena controller
-    // merender 'user/observasi' sedangkan file halamannya belum ada di repo.
+    // Halaman daftar /user/observasi sendiri sedang rusak (lihat
+    // MissingPageComponentTest), jadi isolasi data diuji lewat halaman riwayat.
     $this->actingAs($mine)
-        ->get('/user/observasi')
+        ->get('/user/observasi/riwayat')
         ->assertOk()
-        ->assertInertia(fn ($page) => $page->has('observations', 2));
+        ->assertInertia(fn ($page) => $page->component('user/observasi/riwayat')
+            ->has('observations', 2));
 });
 
 test('pengguna tidak dapat membuka detail observasi milik orang lain', function () {
