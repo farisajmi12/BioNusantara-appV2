@@ -127,7 +127,7 @@ helper `seedRoles()`, `adminUser()`, `expertUser()`, `citizenUser()`, `observati
 $ php vendor/bin/pest --colors=never
   ...
   Tests:    112 passed (425 assertions)
-  Duration: 12.32s
+  Duration: 12.03s
 ```
 
 Bukti mentah tersimpan di repository:
