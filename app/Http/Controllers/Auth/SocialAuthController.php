@@ -51,6 +51,12 @@ class SocialAuthController extends Controller
                     ]);
                 }
 
+                if (! $user->google_id && ! $user->hasVerifiedEmail()) {
+                    return redirect('/login')->withErrors([
+                        'oauth' => 'Login Google tidak dapat diproses untuk akun ini. Silakan login dan verifikasi email Anda terlebih dahulu.',
+                    ]);
+                }
+
                 // Jika email sudah terdaftar sebelumnya tapi belum sinkron dengan Google ID
                 if (!$user->google_id) {
                     $user->update([
