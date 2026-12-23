@@ -51,7 +51,9 @@ class ExploreController extends Controller
     public function show($id)
     {
         // PERBAIKAN: Tambahkan 'photos' di dalam with()
-        $obs = Observation::with(['species', 'user', 'photos'])->findOrFail($id);
+        $obs = Observation::with(['species', 'user', 'photos'])
+            ->where('status', 'verified')
+            ->findOrFail($id);
 
         $observationData = [
             'id' => $obs->id,
