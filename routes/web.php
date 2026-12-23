@@ -87,12 +87,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/observasi/riwayat', [ObservationController::class, 'history'])->name('observations.history');
         Route::get('/observasi/buat', [ObservationController::class, 'create'])->name('observations.create');
 
-        Route::post('/observasi', [ObservationController::class, 'store'])->name('observations.store');
+        Route::post('/observasi', [ObservationController::class, 'store'])
+            ->middleware('throttle:10,1')
+            ->name('observations.store');
 
         Route::get('/observasi', [ObservationController::class, 'index'])->name('observations.index');
         Route::get('/observasi/{observation}', [ObservationController::class, 'show'])->name('observations.show');
         Route::get('/observasi/{observation}/edit', [ObservationController::class, 'edit'])->name('observations.edit');
-        Route::put('/observasi/{observation}', [ObservationController::class, 'update'])->name('observations.update');
+        Route::put('/observasi/{observation}', [ObservationController::class, 'update'])
+            ->middleware('throttle:10,1')
+            ->name('observations.update');
         Route::delete('/observasi/{observation}', [ObservationController::class, 'destroy'])->name('observations.destroy');
     });
 });
