@@ -15,6 +15,14 @@ pest()->extend(Tests\TestCase::class)
     ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
     ->in('Feature');
 
+pest()->beforeEach(function () {
+    \Illuminate\Support\Facades\DB::table('roles')->insertOrIgnore([
+        ['id' => 1, 'name' => 'admin',  'display_name' => 'Administrator', 'created_at' => now(), 'updated_at' => now()],
+        ['id' => 2, 'name' => 'expert', 'display_name' => 'Pakar',         'created_at' => now(), 'updated_at' => now()],
+        ['id' => 3, 'name' => 'user',   'display_name' => 'Pengguna',      'created_at' => now(), 'updated_at' => now()],
+    ]);
+})->in('Feature');
+
 /*
 |--------------------------------------------------------------------------
 | Expectations
