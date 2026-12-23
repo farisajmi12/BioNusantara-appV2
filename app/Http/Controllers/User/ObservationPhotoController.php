@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 // Perbaikan import BinaryFileResponse
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\BinaryFileResponse; // Tambahkan ini jika menggunakan Inertia
@@ -57,7 +58,9 @@ class ObservationPhotoController extends Controller
             return redirect()->back()->with('success', 'Foto berhasil ditambahkan.');
 
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Gagal: '.$e->getMessage());
+            Log::error('Gagal mengunggah foto observasi: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Gagal mengunggah foto. Silakan coba lagi.');
         }
     }
 

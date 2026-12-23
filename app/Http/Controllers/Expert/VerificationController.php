@@ -8,6 +8,8 @@ use App\Models\Species;
 use App\Services\Expert\VerificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 class VerificationController extends Controller
@@ -52,9 +54,12 @@ class VerificationController extends Controller
                 return redirect()->back();
             }
 
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
-            // Tampilkan error jika ada yang salah di database
-            dd($e->getMessage()); 
+            Log::error('Gagal memproses verifikasi observasi: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Terjadi kesalahan saat memproses verifikasi. Silakan coba lagi.');
         }
     }
 }

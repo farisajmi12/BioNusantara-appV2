@@ -123,7 +123,9 @@ class ObservationController extends Controller
             return redirect('/user/observasi/riwayat')->with('success', $pesan);
 
         } catch (\Exception $e) {
-            return redirect()->back()->withInput()->with('error', 'Gagal menyimpan observasi: ' . $e->getMessage());
+            Log::error('Gagal menyimpan observasi: ' . $e->getMessage());
+
+            return redirect()->back()->withInput()->with('error', 'Gagal menyimpan observasi. Silakan coba lagi.');
         }
     }
 
@@ -144,7 +146,9 @@ class ObservationController extends Controller
             $observationService->delete($observation);
             return redirect()->back()->with('success', 'Data observasi berhasil dihapus.');
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Gagal menghapus observasi: ' . $e->getMessage());
+            Log::error('Gagal menghapus observasi: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Gagal menghapus observasi. Silakan coba lagi.');
         }
     }
 
@@ -240,7 +244,9 @@ class ObservationController extends Controller
             return redirect('/user/observasi/riwayat')->with('success', 'Observasi berhasil diperbarui.');
 
         } catch (\Exception $e) {
-            return redirect()->back()->withInput()->with('error', 'Gagal memperbarui: ' . $e->getMessage());
+            Log::error('Gagal memperbarui observasi: ' . $e->getMessage());
+
+            return redirect()->back()->withInput()->with('error', 'Gagal memperbarui observasi. Silakan coba lagi.');
         }
     }
 

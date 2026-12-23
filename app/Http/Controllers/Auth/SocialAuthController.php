@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Str;
 
@@ -73,8 +74,10 @@ class SocialAuthController extends Controller
             return redirect()->intended('/dashboard');
 
         } catch (\Exception $e) {
-            // Jika terjadi error, kembalikan ke halaman login dengan pesan error
-            return redirect('/login')->withErrors(['oauth' => 'Terjadi kesalahan saat login dengan Google: ' . $e->getMessage()]);
+            Log::error('Kesalahan login Google OAuth: ' . $e->getMessage());
+
+            // Jika terjadi error, kembalikan ke halaman login dengan pesan error umum
+            return redirect('/login')->withErrors(['oauth' => 'Terjadi kesalahan saat login dengan Google. Silakan coba lagi.']);
         }
     }
 }
