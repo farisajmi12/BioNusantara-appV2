@@ -45,6 +45,12 @@ class SocialAuthController extends Controller
                 // Menandai bahwa email sudah terverifikasi otomatis (karena dari Google)
                 $user->markEmailAsVerified();
             } else {
+                if (! $user->is_active) {
+                    return redirect('/login')->withErrors([
+                        'oauth' => 'Akun Anda tidak aktif. Silakan hubungi administrator.',
+                    ]);
+                }
+
                 // Jika email sudah terdaftar sebelumnya tapi belum sinkron dengan Google ID
                 if (!$user->google_id) {
                     $user->update([

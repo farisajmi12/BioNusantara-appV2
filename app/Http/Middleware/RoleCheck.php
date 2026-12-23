@@ -19,8 +19,18 @@ class RoleCheck
             return redirect('/login');
         }
 
+        $user = Auth::user();
+
+        if ($user->is_active !== null && ! $user->is_active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect('/login')->with('error', 'Akun Anda tidak aktif. Silakan hubungi administrator.');
+        }
+
         // 2. Ambil role_id user (1: Admin, 2: Expert, 3: User)
-        $userRole = Auth::user()->role_id;
+        $userRole = $user->role_id;
 
         // 3. Mapping nama role ke ID (sesuai database kita)
         $roleMap = [
