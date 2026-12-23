@@ -7,6 +7,7 @@ use App\Models\Observation;
 use App\Models\Species;
 use App\Services\User\ObservationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -59,7 +60,7 @@ class ObservationController extends Controller
 
     public function store(Request $request, ObservationService $observationService)
     {
-        $request->validate([
+        $validated = $request->validate([
             // DIUBAH: domain hewan endemik (sebelumnya: auto,hoya,plankton,kayu)
             'category'         => 'required|in:auto,mamalia,burung,reptil,amfibi',
             'latitude'         => 'required|numeric',
@@ -71,18 +72,18 @@ class ObservationController extends Controller
         ]);
 
         try {
-            $data  = $request->all();
+            $data  = $validated;
             $photo = $request->file('photo');
             $aiPrediction = null;
 
-            if ($request->status !== 'draft') {
+            if ($validated['status'] !== 'draft') {
                 try {
                     $response = Http::timeout(30)->attach(
                         'image',
                         file_get_contents($photo->getRealPath()),
                         $photo->getClientOriginalName()
                     )->post('http://127.0.0.1:5000/predict', [
-                        'category' => $request->category,
+                        'category' => $validated['category'],
                     ]);
 
                     if ($response->successful()) {
@@ -169,7 +170,7 @@ class ObservationController extends Controller
             abort(403, 'Ditolak.');
         }
 
-        $request->validate([
+        $validated = $request->validate([
             // DIUBAH: domain hewan endemik (sebelumnya: auto,hoya,plankton,kayu)
             'category'         => 'sometimes|in:auto,mamalia,burung,reptil,amfibi',
             'latitude'         => 'sometimes|required|numeric',
@@ -181,12 +182,12 @@ class ObservationController extends Controller
         ]);
 
         try {
-            $dataToUpdate = $request->only([
+            $dataToUpdate = Arr::only($validated, [
                 'category', 'latitude', 'longitude',
                 'notes', 'status', 'observation_date',
             ]);
 
-            $kategori     = $request->category ?? $observation->category;
+            $kategori     = $validated['category'] ?? $observation->category;
             $fileContents = null;
             $photoName    = 'image.jpg';
 
