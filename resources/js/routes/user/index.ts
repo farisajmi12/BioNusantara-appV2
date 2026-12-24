@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\User\ObservationController::contributions
- * @see app/Http/Controllers/User/ObservationController.php:48
+ * @see app/Http/Controllers/User/ObservationController.php:49
  * @route '/user/kontribusi'
  */
 export const contributions = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ contributions.definition = {
 
 /**
 * @see \App\Http\Controllers\User\ObservationController::contributions
- * @see app/Http/Controllers/User/ObservationController.php:48
+ * @see app/Http/Controllers/User/ObservationController.php:49
  * @route '/user/kontribusi'
  */
 contributions.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ contributions.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\User\ObservationController::contributions
- * @see app/Http/Controllers/User/ObservationController.php:48
+ * @see app/Http/Controllers/User/ObservationController.php:49
  * @route '/user/kontribusi'
  */
 contributions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ contributions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\User\ObservationController::contributions
- * @see app/Http/Controllers/User/ObservationController.php:48
+ * @see app/Http/Controllers/User/ObservationController.php:49
  * @route '/user/kontribusi'
  */
 contributions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ contributions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
     /**
 * @see \App\Http\Controllers\User\ObservationController::contributions
- * @see app/Http/Controllers/User/ObservationController.php:48
+ * @see app/Http/Controllers/User/ObservationController.php:49
  * @route '/user/kontribusi'
  */
     const contributionsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ contributions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
             /**
 * @see \App\Http\Controllers\User\ObservationController::contributions
- * @see app/Http/Controllers/User/ObservationController.php:48
+ * @see app/Http/Controllers/User/ObservationController.php:49
  * @route '/user/kontribusi'
  */
         contributionsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ contributions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
         })
             /**
 * @see \App\Http\Controllers\User\ObservationController::contributions
- * @see app/Http/Controllers/User/ObservationController.php:48
+ * @see app/Http/Controllers/User/ObservationController.php:49
  * @route '/user/kontribusi'
  */
         contributionsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

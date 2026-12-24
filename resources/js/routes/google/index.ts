@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\Auth\SocialAuthController::login
- * @see app/Http/Controllers/Auth/SocialAuthController.php:16
+ * @see app/Http/Controllers/Auth/SocialAuthController.php:17
  * @route '/auth/google'
  */
 export const login = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ login.definition = {
 
 /**
 * @see \App\Http\Controllers\Auth\SocialAuthController::login
- * @see app/Http/Controllers/Auth/SocialAuthController.php:16
+ * @see app/Http/Controllers/Auth/SocialAuthController.php:17
  * @route '/auth/google'
  */
 login.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ login.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Auth\SocialAuthController::login
- * @see app/Http/Controllers/Auth/SocialAuthController.php:16
+ * @see app/Http/Controllers/Auth/SocialAuthController.php:17
  * @route '/auth/google'
  */
 login.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ login.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Auth\SocialAuthController::login
- * @see app/Http/Controllers/Auth/SocialAuthController.php:16
+ * @see app/Http/Controllers/Auth/SocialAuthController.php:17
  * @route '/auth/google'
  */
 login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Auth\SocialAuthController::login
- * @see app/Http/Controllers/Auth/SocialAuthController.php:16
+ * @see app/Http/Controllers/Auth/SocialAuthController.php:17
  * @route '/auth/google'
  */
     const loginForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Auth\SocialAuthController::login
- * @see app/Http/Controllers/Auth/SocialAuthController.php:16
+ * @see app/Http/Controllers/Auth/SocialAuthController.php:17
  * @route '/auth/google'
  */
         loginForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Auth\SocialAuthController::login
- * @see app/Http/Controllers/Auth/SocialAuthController.php:16
+ * @see app/Http/Controllers/Auth/SocialAuthController.php:17
  * @route '/auth/google'
  */
         loginForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
