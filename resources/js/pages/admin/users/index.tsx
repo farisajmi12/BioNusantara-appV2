@@ -1,5 +1,4 @@
 import { Head, useForm, router } from '@inertiajs/react';
-import DashboardLayout from '@/layouts/dashboard-layout';
 import {
     Users,
     ShieldAlert,
@@ -11,12 +10,13 @@ import {
     Clock // <-- Tambahkan icon Clock untuk status Pending
 } from 'lucide-react';
 import { useState } from 'react';
+import DashboardLayout from '@/layouts/dashboard-layout';
 
 export default function UserIndex({ users }: any) {
     const [selectedUser, setSelectedUser] = useState<any>(null);
     const [isResetModal, setIsResetModal] = useState(false);
 
-    const { data, setData, put, processing, reset } = useForm({
+    const { data, setData, processing, reset } = useForm({
         password: '',
     });
 

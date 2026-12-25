@@ -1,6 +1,4 @@
 import { Head } from '@inertiajs/react';
-import DashboardLayout from '@/layouts/dashboard-layout';
-import type { BreadcrumbItem } from '@/types';
 import {
     BarChart,
     Activity,
@@ -10,12 +8,15 @@ import {
     PieChart,
     Calendar,
 } from 'lucide-react';
+import DashboardLayout from '@/layouts/dashboard-layout';
+import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Statistik', href: '/expert/statistik' }];
+const TINGGI_CONTOH = [35, 50, 45, 70, 55, 65];
 
-export default function Statistik({ statistics, distribution, monthlyTrend }: any) {
+export default function Statistik({ statistics, distribution}: any) {
     return (
-        <DashboardLayout breadcrumbs={[{ title: 'Manajemen User', href: '/admin/users' }]}>
+        <DashboardLayout breadcrumbs={breadcrumbs}>
             <Head title="Statistik Pakar" />
             <div className="flex flex-col gap-8 p-6">
                 <div className="flex flex-col gap-1">
@@ -93,7 +94,7 @@ export default function Statistik({ statistics, distribution, monthlyTrend }: an
                                 <div key={m} className="group relative flex flex-1 flex-col items-center gap-2">
                                     <div 
                                         className="w-full rounded-t-lg bg-blue-100 dark:bg-blue-900/30 group-hover:bg-blue-500 transition-colors"
-                                        style={{ height: `${Math.floor(Math.random() * 60) + 20}%` }}
+                                        style={{ height: `${TINGGI_CONTOH[m - 1]}%` }}
                                     ></div>
                                     <span className="text-[10px] font-bold text-neutral-400 uppercase">Bulan {m}</span>
                                 </div>

@@ -1,5 +1,4 @@
 import { Head } from '@inertiajs/react';
-import DashboardLayout from '@/layouts/dashboard-layout';
 import { 
     BarChart3, 
     Users, 
@@ -8,6 +7,7 @@ import {
     Clock, 
     TrendingUp,
 } from 'lucide-react';
+import DashboardLayout from '@/layouts/dashboard-layout';
 
 interface Props {
     userStats: any;

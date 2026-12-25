@@ -1,9 +1,9 @@
+import React from 'react';
 import { AppSidebar } from '@/components/app-sidebar';
 import {AppSidebarHeader} from '@/components/app-sidebar-header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
-import { BreadcrumbItem } from '@/types';
-import React from 'react';
 import { Toaster } from '@/components/ui/toaster';
+import type { BreadcrumbItem } from '@/types';
 
 interface DashboardLayoutProps {
     children: React.ReactNode;

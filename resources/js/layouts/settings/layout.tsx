@@ -1,15 +1,15 @@
 import { Link, usePage } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
-import DashboardLayout from '@/layouts/dashboard-layout';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import DashboardLayout from '@/layouts/dashboard-layout';
 import { cn, toUrl } from '@/lib/utils'; // Pastikan toUrl di-import
-import type { NavItem, BreadcrumbItem } from '@/types';
 import { edit as editAppearance } from '@/routes/appearance';
 import { edit as editProfile } from '@/routes/profile';
 import { show as showTwoFactor } from '@/routes/two-factor';
 import { edit as editPassword } from '@/routes/user-password';
+import type { NavItem, BreadcrumbItem } from '@/types';
 
 const sidebarNavItems: NavItem[] = [
     { title: 'Profile', href: editProfile() },

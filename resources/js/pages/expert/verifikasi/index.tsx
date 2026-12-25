@@ -1,8 +1,8 @@
 import { Head, router } from '@inertiajs/react';
+import { CheckCircle, Clock, Eye, Check, X, Inbox, Bot, Edit3, Loader2 } from 'lucide-react';
+import { useState} from 'react';
 import DashboardLayout from '@/layouts/dashboard-layout';
 import type { BreadcrumbItem } from '@/types';
-import { CheckCircle, Clock, Eye, Check, X, Inbox, Bot, Edit3, Loader2 } from 'lucide-react';
-import { useState, useEffect } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: '/expert/dashboard' },
@@ -13,10 +13,12 @@ export default function Verifications({ pendingObservations, speciesList }: any)
     const [selectedObs, setSelectedObs] = useState<any>(null);
     const [isProcessing, setIsProcessing] = useState(false);
     const [observationsList, setObservationsList] = useState(pendingObservations || []);
+    const [prevPending, setPrevPending] = useState(pendingObservations);
 
-    useEffect(() => {
+    if (pendingObservations !== prevPending) {
+        setPrevPending(pendingObservations);
         setObservationsList(pendingObservations || []);
-    }, [pendingObservations]);
+    }
 
     const [expertSpeciesId, setExpertSpeciesId] = useState("");
     const [expertNotes, setExpertNotes] = useState("");

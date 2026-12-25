@@ -1,8 +1,8 @@
 import { Head } from '@inertiajs/react';
-import DashboardLayout from '@/layouts/dashboard-layout';
-import type { BreadcrumbItem } from '@/types';
 import { FileText, CheckCircle2, XCircle, Search, Calendar, User, Tag, Eye, X, Bot } from 'lucide-react';
 import { useState } from 'react';
+import DashboardLayout from '@/layouts/dashboard-layout';
+import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Riwayat Verifikasi', href: '/expert/riwayat' }];
 

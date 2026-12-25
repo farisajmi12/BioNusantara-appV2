@@ -1,19 +1,15 @@
 import { Link, usePage } from '@inertiajs/react';
 import { 
-    BookOpen, 
-    Folder, 
     LayoutGrid, 
     Users, 
     Leaf, 
     Shield, 
     Camera,
     CheckCircle,
-    Settings,
-    BarChart,
-    Map,
     FileText,
     Award
 } from 'lucide-react';
+import { UserCheck } from 'lucide-react';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -27,7 +23,6 @@ import {
 } from '@/components/ui/sidebar';
 import type { NavItem } from '@/types';
 import AppLogo from './app-logo';
-import { UserCheck } from 'lucide-react';
 
 export function AppSidebar() {
     const { auth } = usePage().props as any;

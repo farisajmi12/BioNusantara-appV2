@@ -1,6 +1,4 @@
 import { Head } from '@inertiajs/react';
-import DashboardLayout from '@/layouts/dashboard-layout';
-import type { BreadcrumbItem } from '@/types';
 import {
     Shield,
     Leaf,
@@ -11,6 +9,8 @@ import {
     Footprints,
 } from 'lucide-react';
 import { useState } from 'react';
+import DashboardLayout from '@/layouts/dashboard-layout';
+import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Validasi Spesies', href: '/expert/validasi' }];
 

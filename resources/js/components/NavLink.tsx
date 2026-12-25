@@ -1,15 +1,13 @@
 import { Link } from "@inertiajs/react";
-import { forwardRef, ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import type { ComponentProps } from "react";
+import { forwardRef } from "react";
 
 interface NavLinkCompatProps extends Omit<ComponentProps<typeof Link>, "className"> {
   className?: string;
-  activeClassName?: string;
-  pendingClassName?: string;
 }
 
 const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
-  ({ className, activeClassName, pendingClassName, href, ...props }, ref) => {
+  ({ className, href, ...props }, ref) => {
     return (
       <Link
         ref={ref}
@@ -20,7 +18,5 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
     );
   },
 );
-
-NavLink.displayName = "NavLink";
 
 export { NavLink };

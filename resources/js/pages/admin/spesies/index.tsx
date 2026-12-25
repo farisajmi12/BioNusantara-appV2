@@ -1,7 +1,7 @@
 import { Head, router } from '@inertiajs/react';
-import DashboardLayout from '@/layouts/dashboard-layout';
 import { Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import DashboardLayout from '@/layouts/dashboard-layout';
 
 // Kategori sesuai data SpeciesSeeder
 const categories = [
