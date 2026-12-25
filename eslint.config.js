@@ -68,12 +68,15 @@ export default [
             ],
         },
     },
-    {
+   {
         ignores: [
             'vendor',
             'node_modules',
             'public',
             'bootstrap/ssr',
+            '.venv/**',
+            '**/.venv/**',
+            'resources/js/ziggy.js',
             'tailwind.config.js',
             'vite.config.ts',
             'resources/js/components/ui/*',

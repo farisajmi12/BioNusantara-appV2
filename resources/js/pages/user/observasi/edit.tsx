@@ -1,18 +1,18 @@
-import { useState, useCallback, useEffect } from "react";
 import { Head, useForm } from '@inertiajs/react';
-import DashboardLayout from '@/layouts/dashboard-layout';
+import exifr from "exifr";
+import L from "leaflet";
+import { Camera, Upload, MapPin, Loader2, Save, Navigation, CalendarClock, Bot } from "lucide-react";
+import { useState, useCallback, useEffect } from "react";
+import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from "react-leaflet";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Camera, Upload, MapPin, Loader2, Save, Navigation, CalendarClock, Bot } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import DashboardLayout from '@/layouts/dashboard-layout';
 import type { BreadcrumbItem } from '@/types';
-import exifr from "exifr";
-import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import L from "leaflet";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -70,7 +70,7 @@ export default function EditObservasi({ observation }: any) {
   );
   
   const defaultCenter: [number, number] = [-2.5, 118];
-  const [showMap, setShowMap] = useState(true);
+ 
 
   const handlePhotoUpload = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -163,7 +163,7 @@ export default function EditObservasi({ observation }: any) {
           variant: "destructive",
         });
       }
-    } catch (error) {
+    } catch {
       setMapPosition(null);
       setData((prev) => ({
         ...prev,

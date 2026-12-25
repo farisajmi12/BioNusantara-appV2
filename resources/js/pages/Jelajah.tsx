@@ -92,13 +92,9 @@ const SafeImage = ({
     alt: string;
     className?: string;
 }) => {
-    const [failed, setFailed] = useState(false);
+   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-    useEffect(() => {
-        setFailed(false);
-    }, [src]);
-
-    if (!src || failed) {
+    if (!src || failedSrc === src) {
         return (
             <div
                 className={`flex items-center justify-center bg-muted text-muted-foreground ${className}`}
@@ -115,7 +111,7 @@ const SafeImage = ({
             alt={alt}
             className={className}
             loading="lazy"
-            onError={() => setFailed(true)}
+            onError={() => setFailedSrc(src)}
         />
     );
 };

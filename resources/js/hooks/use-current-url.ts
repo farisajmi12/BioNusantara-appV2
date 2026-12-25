@@ -1,4 +1,3 @@
-import type { UrlMethodPair } from '@inertiajs/core';
 import type { InertiaLinkProps } from '@inertiajs/react';
 import { usePage } from '@inertiajs/react';
 
@@ -21,9 +20,7 @@ export type UseCurrentUrlReturn = {
     whenCurrentUrl: WhenCurrentUrlFn;
 };
 
-export function useCurrentUrl(
-    _href?: NonNullable<string | UrlMethodPair | undefined>,
-): UseCurrentUrlReturn {
+export function useCurrentUrl(): UseCurrentUrlReturn {
     const page = usePage();
     const currentUrlPath = new URL(page.url, window.location.origin).pathname;
 

@@ -1,6 +1,6 @@
+import { Head } from '@inertiajs/react';
 import DashboardLayout from '@/layouts/dashboard-layout';
 import type { BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/react';
 
 type Observation = {
     id: number;

@@ -1,7 +1,7 @@
-import DashboardLayout from '@/layouts/dashboard-layout';
-import type { BreadcrumbItem } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
 import { Edit, Trash2 } from 'lucide-react';
+import DashboardLayout from '@/layouts/dashboard-layout';
+import type { BreadcrumbItem } from '@/types';
 
 type Observation = {
     id: number;

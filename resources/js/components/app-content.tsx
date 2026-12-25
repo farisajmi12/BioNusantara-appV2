@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { SidebarInset } from '@/components/ui/sidebar';
 
-type Props = React.ComponentProps<'main'> & {
+type Props = React.ComponentPropsWithoutRef<'main'> & {
     variant?: 'header' | 'sidebar';
 };
 
