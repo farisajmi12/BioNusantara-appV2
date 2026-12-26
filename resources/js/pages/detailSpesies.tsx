@@ -1,16 +1,17 @@
-import { Link } from "@inertiajs/react";
-import L from "leaflet";
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
+import { Link, usePage } from "@inertiajs/react";
 import { ArrowLeft, Share2, MapPin, User, Calendar, Image as ImageIcon } from "lucide-react";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import L from "leaflet";
 
+import CommentSection from "@/components/comment-section";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import AppLayout from "@/layouts/app-layout";
 
 // Marker Fix for Leaflet
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
 const DefaultIcon = L.icon({
     iconUrl: markerIcon,
@@ -22,6 +23,8 @@ L.Marker.prototype.options.icon = DefaultIcon;
 
 // TERIMA PROPS 'observation' DARI LARAVEL
 export default function DetailSpesies({ observation }: { observation: any }) {
+    // URL halaman, dipakai sebagai cadangan untuk mendapatkan id observasi
+    const { url } = usePage();
 
     // Logika Berbagi
     const handleShare = async () => {
@@ -53,6 +56,11 @@ export default function DetailSpesies({ observation }: { observation: any }) {
             </AppLayout>
         );
     }
+
+    // ID observasi untuk komentar: pakai observation.id, cadangan dari URL /detailSpesies/{id}
+    const idFromUrl = /\/detailSpesies\/(\d+)/.exec(url)?.[1];
+    const parsedId = Number(observation.id ?? idFromUrl);
+    const observationId = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : null;
 
     // PERBAIKAN: Ambil array file_path dari relasi observation.photos
     const photos = observation?.photos && observation.photos.length > 0 
@@ -125,6 +133,9 @@ export default function DetailSpesies({ observation }: { observation: any }) {
                                 </div>
                             </CardContent>
                         </Card>
+
+                        {/* Komentar */}
+                        {observationId !== null && <CommentSection observationId={observationId} />}
                     </div>
 
                     {/* Bagian Sidebar */}

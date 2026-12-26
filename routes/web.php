@@ -3,6 +3,9 @@
 use App\Http\Controllers\Admin\SpeciesController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VerificationController as AdminVerification;
+use App\Http\Controllers\Admin\ModerationController;
+use App\Http\Controllers\Admin\RestrictionController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Expert\VerificationController as ExpertVerification;
 use App\Http\Controllers\Expert\ValidationController;
@@ -39,6 +42,11 @@ Route::get('/', [WelcomeController::class, 'index'])->name('home');
 Route::get('/jelajah', [ExploreController::class, 'index'])->name('explore');
 Route::get('/detailSpesies/{id}', [ExploreController::class, 'show'])->name('species.detail');
 
+// Komentar: daftar komentar boleh dibaca siapa saja (JSON, dipakai halaman detailSpesies)
+Route::get('/detailSpesies/{observation}/komentar', [CommentController::class, 'index'])
+    ->middleware('throttle:60,1,comments-read')
+    ->name('comments.index');
+
 Route::redirect('/peta', '/jelajah?tab=peta');
 
 
@@ -51,6 +59,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Komentar: kirim dan hapus komentar sendiri (semua role, wajib login)
+    Route::post('/detailSpesies/{observation}/komentar', [CommentController::class, 'store'])
+        ->middleware('throttle:10,1,comments-write')
+        ->name('comments.store');
+    Route::delete('/komentar/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+    Route::post('/komentar/{comment}/lapor', [CommentController::class, 'report'])
+        ->middleware('throttle:10,1,comments-report')
+        ->name('comments.report');
+
     // Admin Routes
     Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
@@ -62,6 +79,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/verifikasi-ahli', [AdminVerification::class, 'index'])->name('verification.index');
         Route::patch('/verifikasi-ahli/{application}', [AdminVerification::class, 'verify'])->name('verification.verify');
         Route::get('/verifikasi-ahli/{application}/kredensial', [AdminVerification::class, 'downloadCredential'])->name('verification.credential');
+
+        // Moderasi komentar: kata terlarang, peninjauan komentar, log
+        Route::get('/moderasi', [ModerationController::class, 'index'])->name('moderation.index');
+        Route::patch('/moderasi/komentar/{comment}', [ModerationController::class, 'updateComment'])->name('moderation.comments.update');
+        Route::post('/moderasi/kata', [ModerationController::class, 'storeTerm'])->name('moderation.terms.store');
+        Route::patch('/moderasi/kata/{term}', [ModerationController::class, 'updateTerm'])->name('moderation.terms.update');
+        Route::delete('/moderasi/kata/{term}', [ModerationController::class, 'destroyTerm'])->name('moderation.terms.destroy');
+
+        // Hukuman (mute/ban) dan pengaturan otomatis
+        Route::post('/moderasi/hukuman', [RestrictionController::class, 'store'])->name('moderation.restrictions.store');
+        Route::delete('/moderasi/hukuman/{restriction}', [RestrictionController::class, 'destroy'])->name('moderation.restrictions.destroy');
+        Route::put('/moderasi/pengaturan', [ModerationController::class, 'updateSettings'])->name('moderation.settings.update');
 
         // Catatan: Saya merapikan route /laporan yang ganda dari kodemu sebelumnya
         Route::get('/laporan', [ReportController::class, 'index'])->name('reports');
@@ -87,16 +116,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/observasi/riwayat', [ObservationController::class, 'history'])->name('observations.history');
         Route::get('/observasi/buat', [ObservationController::class, 'create'])->name('observations.create');
 
-        Route::post('/observasi', [ObservationController::class, 'store'])
-            ->middleware('throttle:10,1')
-            ->name('observations.store');
+        Route::post('/observasi', [ObservationController::class, 'store'])->name('observations.store');
 
         Route::get('/observasi', [ObservationController::class, 'index'])->name('observations.index');
         Route::get('/observasi/{observation}', [ObservationController::class, 'show'])->name('observations.show');
         Route::get('/observasi/{observation}/edit', [ObservationController::class, 'edit'])->name('observations.edit');
-        Route::put('/observasi/{observation}', [ObservationController::class, 'update'])
-            ->middleware('throttle:10,1')
-            ->name('observations.update');
+        Route::put('/observasi/{observation}', [ObservationController::class, 'update'])->name('observations.update');
         Route::delete('/observasi/{observation}', [ObservationController::class, 'destroy'])->name('observations.destroy');
     });
 });

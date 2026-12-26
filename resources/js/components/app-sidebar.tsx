@@ -1,15 +1,20 @@
 import { Link, usePage } from '@inertiajs/react';
 import { 
+    BookOpen, 
+    Folder, 
     LayoutGrid, 
     Users, 
     Leaf, 
     Shield, 
     Camera,
     CheckCircle,
+    Settings,
+    BarChart,
+    Map,
     FileText,
-    Award
+    Award,
+    ShieldAlert
 } from 'lucide-react';
-import { UserCheck } from 'lucide-react';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -23,6 +28,7 @@ import {
 } from '@/components/ui/sidebar';
 import type { NavItem } from '@/types';
 import AppLogo from './app-logo';
+import { UserCheck } from 'lucide-react';
 
 export function AppSidebar() {
     const { auth } = usePage().props as any;
@@ -47,6 +53,7 @@ export function AppSidebar() {
                 { title: 'Manajemen User', href: '/admin/users', icon: Users },
                 { title: 'Manajemen Spesies', href: '/admin/spesies', icon: Leaf },
                 { title: 'Verifikasi Ahli', href: '/admin/verifikasi-ahli', icon: Award },
+                { title: 'Moderasi Komentar', href: '/admin/moderasi', icon: ShieldAlert },
             );
         } 
         

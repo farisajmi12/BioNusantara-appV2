@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
         // Panggil seeder sakti kamu di sini
         $this->call([
             BioNusantaraSeeder::class,
+            ModerationTermSeeder::class,
         ]);
     }
 }
