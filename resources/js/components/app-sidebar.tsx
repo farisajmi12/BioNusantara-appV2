@@ -8,7 +8,8 @@ import {
     CheckCircle,
     FileText,
     Award,
-    ShieldAlert
+    ShieldAlert,
+    Trophy
 } from 'lucide-react';
 import { UserCheck } from 'lucide-react';
 import { NavMain } from '@/components/nav-main';
@@ -49,6 +50,7 @@ export function AppSidebar() {
                 { title: 'Manajemen Spesies', href: '/admin/spesies', icon: Leaf },
                 { title: 'Verifikasi Ahli', href: '/admin/verifikasi-ahli', icon: Award },
                 { title: 'Moderasi Komentar', href: '/admin/moderasi', icon: ShieldAlert },
+                { title: 'Leaderboard', href: '/admin/leaderboard', icon: Trophy },
             );
         } 
         
@@ -67,6 +69,7 @@ export function AppSidebar() {
                 { title: 'Buat Observasi', href: '/user/observasi/buat', icon: Camera },
                 { title: 'Riwayat Observasi', href: '/user/observasi/riwayat', icon: FileText },
                 { title: 'Kontribusi Saya', href: '/user/kontribusi', icon: Award },
+                { title: 'Leaderboard', href: '/user/leaderboard', icon: Trophy },
                 { title: 'Ajukan Jadi Pakar', href: '/ajukan-pakar', icon: UserCheck }
             );
         }
