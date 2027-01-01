@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VerificationController as AdminVerification;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\RestrictionController;
+use App\Http\Controllers\Admin\LeaderboardController as AdminLeaderboard;
+use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Expert\VerificationController as ExpertVerification;
@@ -49,6 +51,14 @@ Route::get('/detailSpesies/{observation}/komentar', [CommentController::class, '
 
 Route::redirect('/peta', '/jelajah?tab=peta');
 
+// Leaderboard: boleh dilihat siapa saja
+Route::get('/leaderboard', [LeaderboardController::class, 'index'])
+    ->middleware('throttle:60,1,leaderboard')
+    ->name('leaderboard.index');
+Route::get('/leaderboard/ringkasan', [LeaderboardController::class, 'summary'])
+    ->middleware('throttle:60,1,leaderboard-summary')
+    ->name('leaderboard.summary');
+
 
 /*
 |--------------------------------------------------------------------------
@@ -67,6 +77,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/komentar/{comment}/lapor', [CommentController::class, 'report'])
         ->middleware('throttle:10,1,comments-report')
         ->name('comments.report');
+
+    // Leaderboard: user memilih tampil atau disembunyikan
+    Route::patch('/leaderboard/visibility', [LeaderboardController::class, 'visibility'])->name('leaderboard.visibility');
 
     // Admin Routes
     Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -92,6 +105,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/moderasi/hukuman/{restriction}', [RestrictionController::class, 'destroy'])->name('moderation.restrictions.destroy');
         Route::put('/moderasi/pengaturan', [ModerationController::class, 'updateSettings'])->name('moderation.settings.update');
 
+        // Leaderboard dan hadiah bulanan
+        Route::get('/leaderboard', [AdminLeaderboard::class, 'index'])->name('leaderboard.index');
+        Route::post('/leaderboard/hadiah', [AdminLeaderboard::class, 'sendReward'])
+            ->middleware('throttle:20,1,leaderboard-reward')
+            ->name('leaderboard.reward');
+
         // Catatan: Saya merapikan route /laporan yang ganda dari kodemu sebelumnya
         Route::get('/laporan', [ReportController::class, 'index'])->name('reports');
     });
@@ -112,6 +131,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // User Routes
     Route::middleware(['role:user'])->prefix('user')->group(function () {
 
+        Route::get('/leaderboard', [LeaderboardController::class, 'userIndex'])->name('user.leaderboard');
         Route::get('/kontribusi', [ObservationController::class, 'contributions'])->name('user.contributions');
         Route::get('/observasi/riwayat', [ObservationController::class, 'history'])->name('observations.history');
         Route::get('/observasi/buat', [ObservationController::class, 'create'])->name('observations.create');
